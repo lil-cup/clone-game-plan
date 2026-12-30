@@ -10,7 +10,7 @@ const groups=[
 const isStage=c=>/^\d/.test(c.id)||c.kind==='task';
 const stages=window.STAGES, base=new Map(stages.map(x=>[x.id,x]));
 // Правки снятых задач сохраняем локально, чтобы оставались доступны остальные записи.
-const retired=new Set(['egg-trays','review-29','idea-ios-banner','talk-first-play-stall']);
+const retired=new Set(['egg-trays','review-29','idea-ios-banner','talk-first-play-stall','talk-progress-ios']);
 const key='clone-game-board-v1';
 let data={},editing,dragID;
 const validStatus=s=>groups.some(g=>g[0]===s);
