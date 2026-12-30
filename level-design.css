@@ -224,3 +224,18 @@
   .duet article { padding: 14px }
   #pick-facts dl div { grid-template-columns: 67px minmax(0,1fr); gap: 6px }
 }
+
+@media screen and (max-width: 710px) {
+  .guide :is(.switch,.categories,.shortcuts,.examples,.demo-bar) button,
+  .guide select, .guide input[type=search], #pick-range, .guide summary { min-height: 44px }
+  .guide :is(.pick-controls,.duet,.tools) select, .guide input[type=search] { font-size: 16px; max-width: 100%; min-width: 0 }
+  .jumps a, .guide footer a, #learned-list a, .to-catalog { display: inline-flex; align-items: center; min-height: 44px }
+  .picker { padding: 13px }
+  .number-control { flex-wrap: wrap; justify-content: center; gap: 6px }
+  .shortcuts button { font-size: 14px }
+  .duet .pick-actual-head { flex-wrap: wrap }
+  #booster-lessons .examples { display: grid; gap: 5px }
+  #booster-lessons .examples button { padding-inline: 10px; text-align: left; border: 1px solid var(--line) }
+  .guide :is(.rule-body,.rule-body > *, .examples-media, .tool, .switch, .categories, .study > *) { min-width: 0 }
+  .guide .examples-media .demo-bar { flex-wrap: wrap }
+}

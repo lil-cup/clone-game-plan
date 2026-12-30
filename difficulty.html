@@ -14,6 +14,11 @@
  <section class="panel map" aria-labelledby="map-title">
   <div class="row"><h2 id="map-title">Кампания</h2><span id="reviewed"></span></div>
   <div id="overall-campaign"></div>
+  <div id="level-pages" role="group" aria-label="Участок кампании">
+    <button id="back-group" type="button" aria-label="Предыдущие 20 уровней">‹</button>
+    <select id="range-group" aria-label="Номера уровней"></select>
+    <button id="next-group" type="button" aria-label="Следующие 20 уровней">›</button>
+  </div>
   <div id="strip" aria-label="Перейти к разбору уровня"></div>
   <div class="legend" id="legend" role="group" aria-label="Отбор уровней по статусу"></div><p class="map-note">Зелёный — обе оценки в норме и проверки пройдены. Жёлтый — есть повод проверить уровень. Красный — нужна правка. Серый — ждёт переработки.</p>
  </section>
@@ -57,7 +62,7 @@
     <button id="reset">Сбросить</button>
    </div>
   </div>
-  <p class="list-note">В карточке показана общая сложность из 100. Чем выше балл, тем труднее уровень. Цвет показывает, нужна ли правка. Нажми «Подробности», чтобы увидеть обе оценки и расстановки. Уроки указаны по <a href="level-design.html#booster-lessons">локальной версии 0.0.5</a>. Замеры ботов сохранены.</p><div id="list"></div>
+  <p class="list-note">В карточке показана общая сложность из 100. Чем выше балл, тем труднее уровень. Цвет показывает, нужна ли правка. Нажми «Подробности», чтобы увидеть обе оценки и расстановки. Уроки указаны по <a href="level-design.html#booster-lessons">версии 0.0.5</a>. Замеры ботов сохранены.</p><div id="list"></div>
  </section>
  <details class="panel" id="method"><summary>Как читать оценки</summary>
   <div class="guide">
@@ -84,5 +89,5 @@
  </details>
 </main>
 <div id="tip" role="tooltip" hidden></div>
-<script src="difficulty-data.js?v=boost005"></script><script src="balance.js"></script><script src="difficulty.js?v=levels140"></script>
+<script src="difficulty-data.js?v=boost005"></script><script src="balance.js"></script><script src="difficulty.js?v=mobile1"></script>
 </body></html>

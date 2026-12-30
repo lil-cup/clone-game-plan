@@ -31,3 +31,13 @@ footer{padding:32px 0;font-size:13px;text-align:center}
 @media(max-width:940px){.tracks{grid-template-columns:1fr}.tools input{width:100%}}
 @media(max-width:500px){.pills button{padding:7px 10px;font-size:14px}.tools{margin-bottom:12px}.shelf{gap:12px}article{padding:15px}}
 
+
+@media screen and (max-width: 710px) {
+  .pills { gap: 6px }
+  .tools input { font-size: 16px; width: 100% }
+  .shelf, .tracks { grid-template-columns: minmax(0,1fr) }
+  .shelf article, .slab, .tracks audio { min-width: 0 }
+  .slab { gap: 8px }
+  .wave { gap: 1px }
+  article .link { display: flex; align-items: center; min-height: 44px }
+}

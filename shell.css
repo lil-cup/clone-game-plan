@@ -66,22 +66,45 @@ a { color: var(--accent); text-underline-offset: .2em }
 .page-lead { margin: 10px 0 24px; max-width: 74ch; font-size: clamp(16px, 1.5vw, 18px); color: var(--muted) }
 .panel { padding: clamp(16px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: var(--paper) }
 .pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 650; color: #4932b5; background: #eeeaff }
-@media (max-width: 710px) {
-  .project-wrap { padding-block: 14px 12px }
-  .project-brand { gap: 9px }
-  .project-brand svg { width: 36px; height: 36px; border-radius: 10px }
-  .project-nav { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 6px; margin-top: 12px }
-  .project-nav a { height: 100%; padding: 7px 4px; gap: 6px; background: var(--bg); font-size: clamp(13px, 3.6vw, 15px); line-height: 1.25; text-align: center }
+.project-menu { display: none }
+@media screen and (max-width: 710px) {
+  :root { --gutter: clamp(12px, 3.8vw, 22px) }
+  .project-wrap { padding-block: 9px }
+  .project-top { gap: 7px; flex-wrap: nowrap }
+  .project-brand { gap: 8px; min-height: 44px; font-size: 18px }
+  .project-brand svg { width: 35px; height: 35px; border-radius: 10px }
+  .project-menu {
+    display: inline-flex; gap: 6px; justify-content: center; align-items: center;
+    min-height: 44px; padding: 9px 12px; color: #4736a0;
+    border: 1px solid #dcd5ff; background: #f2efff; border-radius: 12px;
+    font-size: 14px; font-weight: 650;
+  }
+  #project-header .project-menu[aria-expanded=true] { background: #38287d; color: white; border-color: transparent }
+  #project-actions { margin-left: auto }
+  .project-nav { display: none; margin-block: 10px 4px; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px }
+  #project-header.expanded .project-nav { display: grid }
+  .project-nav a { height: 100%; justify-content: start; padding: 9px; gap: 7px; background: var(--bg); font-size: 14px; line-height: 1.25; text-align: left }
   .project-nav svg { width: 17px; height: 17px }
-  .project-nav a:last-child:nth-child(odd) { grid-column: 1 / -1 }
-  #project-actions > button { min-height: 44px }
+  .project-main { padding-top: 16px; padding-bottom: calc(36px + env(safe-area-inset-bottom)); overflow-wrap: anywhere }
+  .page-title { font-size: 25px; text-wrap: balance }
+  .page-lead { margin: 8px 0 16px; font-size: 15px }
+  .project-main :is(button,input,select,textarea,summary), dialog :is(button,input,select,textarea) { touch-action: manipulation }
+  .project-main :is(input[type=search],input[type=number]), dialog :is(input,textarea,select) { font-size: 16px }
+  .project-main :where(input, select, button, video, audio, img), dialog :where(input, select, button, video, audio, img) { max-width: 100% }
+  .project-main .panel { border-radius: 16px }
+  h2,h3 { text-wrap: pretty }
+  .pill { max-width: 100%; border-radius: 13px }
+  dialog { overscroll-behavior: contain }
+  body:has(dialog[open]) { overflow: hidden }
 }
-@media (max-width: 440px) {
-  #project-actions, #project-actions > button { width: 100% }
+@media screen and (max-width: 510px) {
+  .project-caption { display: none }
 }
-@media (max-width: 340px) {
-  .project-nav a { gap: 4px; font-size: 12.5px }
-  .project-brand { font-size: 17px }
+@media screen and (max-width: 360px) {
+  .project-brand { font-size: 16px; gap: 6px }
+  .project-brand svg { width: 32px; height: 32px }
+  #project-header .project-menu { padding-inline: 8px; gap: 5px }
+  .project-nav a { font-size: 13px; padding-inline: 7px; gap: 5px }
 }
 @media (prefers-reduced-motion: reduce) {
   .project-nav a { transition: none }

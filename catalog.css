@@ -137,3 +137,53 @@ body:has(dialog[open]){overflow:hidden}
 .egg-cues a{flex-basis:100%;font-weight:650;color:#523ab7;text-decoration:none}
 .egg-cues .tag{font:inherit;cursor:pointer;border:0;padding:8px 12px}
 .detail-preview .egg-cues{margin-top:10px}
+
+@media screen and (max-width: 710px) {
+  .intro { gap: 8px 12px }
+  .filters { grid-template-columns: repeat(2,minmax(0,1fr)); margin-block: 14px }
+  .filters label { min-width: 0; padding-inline: 10px }
+  .filters label svg { flex: 0 0 18px }
+  .filters select { font-size: 16px; padding-inline: 8px }
+  .filters input::placeholder { font-size: 14px }
+  .view button, .demo-bar button, .switcher button, .queue-heading label, .number-links a, .dialog-inner a.tag.link { min-height: 44px }
+  .view button { min-width: 0; flex: 1 1 auto; padding: 8px 6px }
+  .view button svg { flex-shrink: 0 }
+  .levels .card .tier { white-space: normal; max-width: 100% }
+  .levels .card .strip { font-size: 13px }
+  .levels .frame { border-radius: 9px }
+  .obstacles .cardhead { align-items: flex-start }
+  .obstacles .cardhead .tag { flex-shrink: 0 }
+  .obstacles .card h2 { font-size: 18px }
+  .demo-bar { flex-wrap: wrap; gap: 5px }
+  .demo-bar button { min-width: 0; flex: 1 0 auto; padding-inline: 8px }
+  #pager { gap: 9px; margin-top: 16px }
+  #detail { width: calc(100% - 14px); max-width: 100%; max-height: 94vh; max-height: 94dvh; border-radius: 18px; scroll-padding-top: 76px }
+  .dialog-inner { padding: 0 14px max(16px,env(safe-area-inset-bottom)); overflow-wrap: anywhere }
+  #modal-heading {
+    display: flex; align-items: center; position: sticky; top: 0; z-index: 4; min-height: 60px;
+    background: white; margin: 0 -14px 14px; padding: 10px 62px 10px 14px; font-size: 19px;
+    border-bottom: 1px solid var(--line);
+  }
+  .close { position: sticky; top: 8px; z-index: 5; margin: 0 -6px -44px auto; display: block; width: 44px; height: 44px }
+  .look { grid-template-columns: minmax(0,1fr) }
+  .look .copy, .look .copy > *, .queue-heading label, .meta > * { min-width: 0 }
+  .queue-heading input { flex-shrink: 0; width: 20px; height: 20px; margin: 0 3px 0 0 }
+  #queues .switcher { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 5px }
+  #queues .switcher button { font-size: 14px; line-height: 1.25; padding: 5px 3px }
+  #queues .switcher button:first-child { grid-column: 1/-1 }
+  .number-links a { display: inline-flex; align-items: center; justify-content: center }
+  .layout { padding: 10px }
+  .rails span { margin-inline: 1px; min-width: 0; white-space: normal }
+  .initial-score summary { min-height: 44px }
+  .initial-score table { font-size: 13px }
+  .gate-sizes { gap: 8px }
+}
+@media screen and (max-width: 410px) {
+  .filters { grid-template-columns: minmax(0,1fr) }
+  .filters #reset { justify-self: stretch }
+  #queues .switcher { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media screen and (max-width: 354px) {
+  .filters input::placeholder { font-size: 13px }
+  .view button { font-size: 13px }
+}

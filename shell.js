@@ -27,14 +27,29 @@
           <span>Clone Game <span class="project-caption">· Кампания</span></span>
         </a>
         <div id="project-actions"></div>
+        <button type="button" class="project-menu" aria-expanded="false" aria-controls="project-links">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14"/></svg>Разделы
+        </button>
       </div>
-      <nav class="project-nav" aria-label="Разделы проекта">
+      <nav id="project-links" class="project-nav" aria-label="Разделы проекта">
         ${pages.map(([slug, name, icon]) => `<a href="${slug}.html"${slug === current ? ' aria-current="page"' : ''}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icon}</svg>
           <span>${name}</span></a>`).join('')}
       </nav>
     </div>`;
+  const menu = header.querySelector('.project-menu');
+  function showMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('expanded', open);
+  }
+  menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  header.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && header.classList.contains('expanded')) {
+      showMenu(false);
+      menu.focus();
+    }
+  });
   const actions = document.querySelector('[data-project-actions]');
   if (actions) document.getElementById('project-actions').append(actions.content);
 })();

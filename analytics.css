@@ -127,3 +127,28 @@ thead th { border-top: none; padding-top: 0 }
   tr, .routes > div { break-inside: avoid }
   .events tr > *, .goals tr > * { padding: 7px }
 }
+
+@media screen and (max-width: 710px) {
+  .heading { gap: 8px; margin-bottom: 14px }
+  .counter, .status { max-width: 100%; padding: 13px }
+  .sections { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .sections a, .links a, .routes a { display: flex; min-height: 44px; align-items: center }
+  .sections a { justify-content: center; text-align: center; line-height: 1.3 }
+  .panel .links { gap: 5px 14px }
+  .devices, .devices tbody, .devices tr { display: block }
+  .devices thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden }
+  .devices tr { margin: 12px 0; border: 1px solid var(--line); border-radius: 12px }
+  .devices tr > :is(th,td) { display: block; width: 100%; padding: 12px; font-size: 14px }
+  .devices tbody th:first-child { width: 100%; border-top: 0 }
+  .devices td:last-child { border-radius: 0 0 11px 11px }
+  .devices td:before, .events td:before { display: block; margin-bottom: 3px; font-weight: 650; color: var(--ink); font-size: 13px }
+  .devices td:nth-child(2):before { content: 'Android · тот же профиль Chrome' }
+  .devices td:last-child:before { content: 'iPhone · Safari с iOS 17.2' }
+  .events tr > td { margin-top: 12px }
+  .events td:nth-child(2):before { content: 'Результат в отчёте' }
+  .events td:last-child:before { content: 'Когда есть покупка' }
+  .events.goals td:nth-child(2):before { content: 'Когда срабатывает' }
+  .events.goals td:last-child:before { content: 'Что исключаем' }
+  .events.goals th:first-child, .events th:first-child, .reserve-list th:first-child { width: auto }
+  .reserve-list tr > :last-child { white-space: nowrap }
+}

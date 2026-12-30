@@ -57,7 +57,7 @@ function openCard(id,status='wish'){
  $('editor').textContent=base.has(id)?(id.match(/^\d/)?'Этап '+id:c.kind==='task'?'Задача проекта':'Идея проекта'):id?'Моя карточка':'Новая карточка';
  $('name').value=c.title;$('body').value=c.body;$('note').value=c.note||'';$('status').value=c.status;
  $('remove').hidden=!data[id];$('remove').textContent=base.has(id)?'Сбросить правки':'Удалить';
- $('modal').showModal()
+ $('modal').showModal();$('modal').scrollTop=0
 }
 function el(tag,cls='',txt=''){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
 function showBalance(){
@@ -79,6 +79,40 @@ function showBalance(){
  }
 }
 showBalance();
+// Состояние мобильной колонки не меняет ни данные, ни порядок колонок на компьютере.
+const tabOrder=['work','plan','wish','talk','done'];
+let selected='';
+const compact=()=>$('statuses').offsetWidth>0;
+function selectGroup(status, reveal=false) {
+ selected=status;
+ for(const button of $('statuses').children)button.setAttribute('aria-pressed',String(button.dataset.group===selected));
+ for(const section of $('grid').children)section.classList.toggle('current',section.dataset.status===selected);
+ if(reveal&&compact()&&$('grid').getBoundingClientRect().top<$('statuses').offsetHeight)
+   $('grid').scrollIntoView({block:'start'});
+}
+for(const status of tabOrder){
+ const [,title,,tint]=groups.find(group=>group[0]===status);
+ const button=el('button','',title);
+ button.type='button';button.dataset.group=status;
+ button.setAttribute('aria-controls','column-'+status);
+ button.style.setProperty('--t',tint);
+ button.append(el('b','',0));
+ button.onclick=()=>selectGroup(status,true);
+ $('statuses').append(button);
+}
+let swipe;
+$('grid').addEventListener('touchstart',event=>{
+ swipe=event.touches.length===1&&compact()?event.touches[0]:null;
+},{passive:true});
+$('grid').addEventListener('touchcancel',()=>{swipe=null});
+$('grid').addEventListener('touchend',event=>{
+ const from=swipe;swipe=null;
+ if(!from||event.touches.length)return;
+ const to=event.changedTouches[0], dx=to.clientX-from.clientX, dy=to.clientY-from.clientY;
+ if(Math.abs(dx)<64||Math.abs(dx)<Math.abs(dy)*2)return;
+ const status=tabOrder[tabOrder.indexOf(selected)+(dx<0?1:-1)];
+ if(status)selectGroup(status,true);
+},{passive:true});
 function render(){
  const all=[...Object.keys(data).filter(x=>!base.has(x)&&!retired.has(x)).reverse(),...base.keys()].map(card);
  const q=$('search').value.toLowerCase().trim(),f=$('filter').value;
@@ -94,8 +128,8 @@ function render(){
  groups.forEach(([s,title,col,tint,ink],i)=>{
   const items=shown.filter(c=>c.status===s);
   if(s==='done')items.reverse();
-  const section=el('section','column');section.dataset.status=s;section.style.cssText='--c:'+col+';--t:'+tint+';--ink:'+ink;
-  const h=el('div','head'),add=el('button','plus','+');add.title='Добавить · '+title;add.onclick=()=>openCard(null,s);
+  const section=el('section','column');section.id='column-'+s;section.dataset.status=s;section.style.cssText='--c:'+col+';--t:'+tint+';--ink:'+ink;
+  const h=el('div','head'),add=el('button','plus','+');add.title='Добавить · '+title;add.setAttribute('aria-label',add.title);add.onclick=()=>openCard(null,s);
   h.append(el('span','dot'),title,el('small','',items.length),add);section.append(h);
   const list=el('div','list');
   if(!items.length)list.append(el('div','empty',q||f?'Нет совпадений':'Нет карточек'));
@@ -112,16 +146,21 @@ function render(){
   section.ondragover=e=>{if(dragID){e.preventDefault();section.classList.add('over')}};
   section.ondragleave=e=>{if(!section.contains(e.relatedTarget))section.classList.remove('over')};
   section.ondrop=e=>{e.preventDefault();if(dragID){const id=dragID;dragID=null;update(id,{...card(id),status:s})}};
-  section.append(list);grid.append(section);list.scrollTop=offsets[i]||0
- })
+  section.append(list);grid.append(section);list.scrollTop=offsets[i]||0;
+  $('statuses').querySelector('[data-group="'+s+'"] b').textContent=items.length;
+ });
+ const present=s=>shown.some(c=>c.status===s);
+ if(!selected||((q||f)&&!present(selected)))selected=tabOrder.find(present)||selected||'plan';
+ selectGroup(selected);
 }
 for(const [v,t] of groups)$('status').add(new Option(t,v));
 $('close').onclick=()=>$('modal').close();
-$('create').onclick=()=>openCard(null);
+$('create').onclick=()=>openCard(null,compact()?selected:'wish');
 $('form').onsubmit=e=>{
  e.preventDefault();if(!$('name').value.trim())return $('name').focus();
+ selected=$('status').value;
  update(editing||'my-'+Date.now(),{title:$('name').value,body:$('body').value,note:$('note').value,status:$('status').value});
- $('modal').close();$('search').value='';$('filter').value='';render()
+ $('modal').close();$('search').value='';$('filter').value='';selected=$('status').value;render()
 };
 $('remove').onclick=()=>{if(confirm($('remove').textContent+'?')){delete data[editing];save();$('modal').close()}};
 $('filter').onchange=$('search').oninput=render;

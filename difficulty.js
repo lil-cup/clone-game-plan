@@ -133,14 +133,34 @@ function filter(){
  by('legend').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(status===b.dataset.status)));
  mark();
 }
+const rangeGroup=by('range-group'),groupSize=20;
+for(let n=1;n<=levels.length;n+=groupSize)rangeGroup.add(new Option('Уровни '+n+'–'+Math.min(n+groupSize-1,levels.length),n));
+rangeGroup.add(new Option('Все уровни',0));
+const phoneMap=()=>innerWidth<=710;
+function displayGroup(start) {
+ rangeGroup.value=start;
+ const all=!start||!phoneMap();
+ by('back-group').disabled=all||start<=1;
+ by('next-group').disabled=all||start+groupSize>levels.length;
+ for(const track of by('strip').children)track.hidden=!all&&Number(track.firstElementChild.dataset.n)!==start;
+ const current=selection||1;
+ const first=!all&&(current<start||current>=start+groupSize)?start:current;
+ for(const b of by('strip').querySelectorAll('button')){
+  b.setAttribute('aria-current',String(+b.dataset.n===selection));b.tabIndex=+b.dataset.n===first?0:-1;
+ }
+}
+const groupFor=n=>1+Math.floor((n-1)/groupSize)*groupSize;
+rangeGroup.onchange=()=>displayGroup(+rangeGroup.value);
+by('back-group').onclick=()=>displayGroup(+rangeGroup.value-groupSize);
+by('next-group').onclick=()=>displayGroup(+rangeGroup.value+groupSize);
 function mark(){
  document.querySelectorAll('.card.selected').forEach(e=>e.classList.remove('selected'));
  document.querySelector('.card[data-level="'+selection+'"]')?.classList.add('selected');
- by('strip').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-current',String(+b.dataset.n===selection));b.tabIndex=+b.dataset.n===(selection||1)?0:-1});
+ displayGroup(+rangeGroup.value);
 }
 function jump(n){
  if(!levels[n-1])return;
- hide();selection=n;
+ hide();selection=n;if(+rangeGroup.value)rangeGroup.value=groupFor(n);
  if(!document.querySelector('.card[data-level="'+n+'"]')){reset();filter()}else mark();
  const active=document.querySelector('.card.selected');
  if(!active)return;
@@ -150,7 +170,10 @@ function jump(n){
 }
 by('list').addEventListener('toggle',e=>{
  const d=e.target;
- if(d.tagName==='DETAILS'&&d.open&&!d.querySelector('table'))d.insertAdjacentHTML('beforeend',table(levels[+d.closest('.card').dataset.level-1],Number(d.dataset.focus)));
+ if(d.tagName!=='DETAILS'||!d.open||d.querySelector('table'))return;
+ d.insertAdjacentHTML('beforeend',table(levels[+d.closest('.card').dataset.level-1],Number(d.dataset.focus)));
+ const headings=d.querySelectorAll('thead th');
+ for(const cell of d.querySelectorAll('tbody td'))cell.dataset.label=headings[cell.cellIndex].textContent;
 },true);
 by('state').add(new Option('Все статусы',''));
 for(const [id,s] of Object.entries(names)){
@@ -172,7 +195,7 @@ function tip(html,x,y){
 }
 function hide(){by('tip').hidden=true}
 function strip(){
- const per=innerWidth<510?25:innerWidth<810?50:innerWidth<1050?100:200;
+ const per=phoneMap()?groupSize:innerWidth<810?50:innerWidth<1050?100:200;
  let html='';
  for(const l of levels){
   const n=l.n,k=(n-1)%per;
@@ -184,6 +207,7 @@ function strip(){
  by('strip').innerHTML=html;mark();
 }
 function showLevel(e){
+ if(phoneMap())return;
  const b=e.target.closest('button');if(!b)return;
  const l=levels[b.dataset.n-1],r=b.getBoundingClientRect();
  tip('<b>'+title(l)+' · '+names[l.status]+'</b><span>Общая сложность — '+(l.total==null?'нет оценки':scaleText(l.total))+'</span><span>Цель — '+scaleText(l.aim)+'</span><span>'+l.why+'</span>',r.left+r.width/2,r.top);
@@ -192,9 +216,14 @@ for(const type of ['pointerover','focusin'])by('strip').addEventListener(type,sh
 for(const type of ['pointerleave','focusout'])by('strip').addEventListener(type,hide);
 by('strip').onclick=e=>jump(Number(e.target.closest('button')?.dataset.n));
 by('strip').onkeydown=e=>{
- const n=+e.target.dataset.n,p=by('strip').firstChild.children.length;
+ const n=+e.target.dataset.n,p=phoneMap()?5:by('strip').firstChild.children.length;
  const next={ArrowLeft:n-1,ArrowRight:n+1,ArrowUp:n-p,ArrowDown:n+p,Home:1,End:200}[e.key];
- if(next!=null){e.preventDefault();const button=by('strip').querySelector('[data-n="'+Math.max(1,Math.min(200,next))+'"]');button.focus()}
+ if(next!=null){
+  e.preventDefault();
+  const number=Math.max(1,Math.min(levels.length,next));
+  if(phoneMap()&&+rangeGroup.value)displayGroup(groupFor(number));
+  by('strip').querySelector('[data-n="'+number+'"]').focus()
+ }
 };
 const analyzed=levels.filter(l=>l.status!=='gray');
 const outcomes={inside:'В пределах цели',low:'Легче плана',high:'Сложнее плана',missing:'Нет оценки'};
@@ -381,6 +410,7 @@ by('pick').onkeydown=e=>{if(e.key==='Enter')choose()};
 for(const b of document.querySelectorAll('[data-help]')){
  b.setAttribute('aria-description',b.dataset.help);
  function explain(){
+  if(phoneMap())return;
   const r=b.getBoundingClientRect();
   tip('<b>'+b.textContent+'</b>'+b.dataset.help,r.left+r.width/2,r.top);
  }

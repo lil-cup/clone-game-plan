@@ -78,31 +78,82 @@
       .grid { scroll-snap-type: x proximity }
       .column { scroll-snap-align: start }
     }
-    @media (max-width: 740px) {
-      .list { max-height: 58vh }
-      .tools h1 { width: 100%; font-size: 23px }
-      .tools { gap: 8px }
-      .tools input, .tools select { flex: 1 1 0; width: 0; padding: 9px }
-      input, select, textarea { font-size: 16px }
-      .banner { padding: 16px }
-      .banner small { font-size: 12px }
-      .banner .row:last-child { gap: 8px }
-      .banner .row:last-child small { flex: 1 }
-      .banner .row:last-child small:last-child { text-align: right }
-      #balance-links{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
-      .grid { grid-template-columns: repeat(5, min(79vw, 335px)); gap: 10px }
-      .head { padding: 0 2px 4px }
-      .plus { min-width: 42px; min-height: 42px }
+    #statuses, .mobile-instruction { display: none }
+    @media screen and (max-width: 740px) {
+      .project-main { padding-top: 14px }
+      .swipe, .desktop-instruction { display: none }
+      .mobile-instruction { display: inline }
+      .banner { padding: 16px; border-radius: 17px }
+      .banner .row > div { min-width: 0 }
+      .number { font-size: clamp(20px,5.3vw,26px); margin-block: 4px }
+      .banner small { font-size: 13px }
+      #active { font-size: 14px }
+      #track { margin-block: 4px 10px }
+      .game-link { display: inline-flex; align-items: center; min-height: 44px }
+      #balance-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; gap: 6px }
+      #balance-links a { display: flex; align-items: center; padding: 5px 8px; min-height: 44px; background: #ffffff10; border-radius: 10px; line-height: 1.3 }
+      #balance-links a:before { flex: 0 0 9px; height: 9px }
+      #stage-count { margin-inline: auto }
+      .tools { margin: 20px 0 4px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 8px }
+      .tools h1 { grid-column: 1/-1; margin: 0 0 4px; font-size: 23px }
+      .tools input, .tools select { width: 100%; padding: 9px; min-height: 46px; font-size: 16px }
+      #statuses {
+        display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 6px;
+        padding: 8px 0; background: var(--bg); margin: 0 0 4px; z-index: 4;
+      }
+      #statuses button {
+        display: flex; align-items: center; justify-content: center; gap: 5px;
+        grid-column: span 3; min-height: 44px; padding: 5px 2px;
+        color: #414964; font-size: clamp(12px,3.55vw,15px); line-height: 1.2;
+      }
+      #statuses button[data-group=plan], #statuses button[data-group=work] { grid-column: span 5 }
+      #statuses button[data-group=wish] { grid-column: span 4 }
+      #statuses b { padding: 3px 4px; border-radius: 6px; background: var(--t); font-variant-numeric: tabular-nums; font-size: 12px }
+      #statuses button[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: white }
+      #statuses [aria-pressed=true] b { background: white; color: #4936b8 }
+      .grid { display: block; overflow: visible; padding: 0 }
+      .column { min-height: auto; padding: 7px }
+      .column:not(.current) { display: none }
+      .head { padding: 0 2px 6px }
+      .plus { min-width: 44px; min-height: 44px; background: white; font-size: 22px; color: var(--accent) }
+      .list { min-height: 0; max-height: none; overflow: visible; padding: 0 }
+      .card { padding: 14px }
+      .card:last-child { margin-bottom: 0 }
+      .card p { font-size: 14px }
+      .card strong { margin-top: 8px; line-height: 1.35 }
+      footer { margin-block: 14px }
+      #modal { margin: auto; width: min(96vw, 495px); max-width: 96vw; max-height: 94vh; max-height: 94dvh; padding: 0 16px; border-radius: 18px }
+      #form > .row { position: sticky; z-index: 1; background: white; gap: 8px; padding: 10px 0 }
+      #form > .row:first-child { top: 0; border-bottom: 1px solid var(--line) }
+      #form > .row:last-child { bottom: 0; border-top: 1px solid var(--line); padding-bottom: max(10px,env(safe-area-inset-bottom)) }
+      #form h2 { font-size: 19px }
+      #form button { min-height: 44px; padding: 8px 10px }
+      #form #close { font-size: 22px; padding: 0; min-width: 44px }
+      #form .primary { margin-left: auto }
+      #form label { margin: 13px 0 }
+      #form label > * { scroll-margin-block: 74px; padding-inline: 10px }
+      #form textarea { min-height: 10em }
     }
-    @media (max-width: 380px) {
-      .tools input, .tools select { flex-basis: 100% }
-      .row button { padding: 9px }
+    @media screen and (max-width: 740px) and (min-height: 560px) {
+      #statuses { position: sticky; top: 0 }
+      .card, #grid { scroll-margin-block: 116px 14px }
+    }
+    @media screen and (max-width: 710px) {
+      #create { min-width: 44px; min-height: 44px; padding: 0; font-size: 0 }
+      #create:before { content: '+'; font-size: 24px; line-height: 1 }
+    }
+    @media screen and (max-width: 377px) {
+      .banner { padding: 13px }
+      #balance-links a { padding-inline: 6px; font-size: 12px }
+      .tools { grid-template-columns: minmax(0,1fr) }
+      #form > .row:last-child > button { font-size: 14px; padding-inline: 7px }
+      #statuses button { gap: 3px }
     }
   </style>
 </head>
 <body>
   <template data-project-actions>
-    <button class="primary" id="create">＋ Карточка</button>
+    <button class="primary" id="create" aria-label="Создать карточку" title="Создать карточку">＋ Карточка</button>
   </template>
   <header id="project-header" data-page="index"></header>
   <script src="shell.js"></script>
@@ -124,8 +175,9 @@
     </div>
     <div id="notice" role="alert"></div>
     <div class="info swipe">Листай колонки вбок. Статус можно изменить внутри карточки.</div>
+    <div id="statuses" role="group" aria-label="Статус задач"></div>
     <div id="grid" class="grid"></div>
-    <footer class="info">Открой карточку, чтобы изменить её, или перетащи в другую колонку. Личные записи сохраняются в этом браузере. Этапы обновляются при возврате на вкладку. Публикация отмечается отдельно.</footer>
+    <footer class="info"><span class="desktop-instruction">Открой карточку, чтобы изменить её, или перетащи в другую колонку.</span><span class="mobile-instruction">Выбери статус или смахни список в сторону. Изменить статус можно в карточке.</span> Личные записи сохраняются в этом браузере. Этапы обновляются при возврате на вкладку. Публикация отмечается отдельно.</footer>
   </main>
   <dialog id="modal" aria-labelledby="editor">
     <form id="form">
@@ -137,7 +189,7 @@
       <div class="row"><button id="remove" type="button" class="red"></button><button class="primary">Сохранить</button></div>
     </form>
   </dialog>
-  <script src="stages.js?v=release002"></script>
-  <script src="difficulty-data.js?v=levels140"></script><script src="balance.js"></script><script src="board.js?v=release002"></script>
+  <script src="stages.js?v=mobile1"></script>
+  <script src="difficulty-data.js?v=levels140"></script><script src="balance.js"></script><script src="board.js?v=mobile1"></script>
 </body>
 </html>

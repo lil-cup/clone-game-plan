@@ -322,3 +322,25 @@ footer{display:flex;justify-content:space-between;margin-top:22px;font-weight:60
   #days li:nth-child(n+6) span{grid-column:1/-1}
   #days li:nth-child(n+6) .gift{flex-direction:column}
 }
+
+@media screen and (max-width: 710px) {
+  .sections a, .edition a, .choose a, .unlock a { display: inline-flex; align-items: center; min-height: 44px }
+  .edition span { padding-block: 0 }
+  .compare-toggle, #range, #number { min-height: 44px }
+  .choose { margin-top: 14px }
+  #range { margin-block: 4px }
+  .pass h3, .sets h4, .rewards > span, #days .gift { min-width: 0 }
+  .benefits, .packs, .sets { font-variant-numeric: tabular-nums }
+  .top table { table-layout: fixed }
+  .top th, .top td { padding-inline: 3px; font-size: 14px }
+  .top thead th { font-size: 13px }
+  .top th:first-child { width: 33% }
+  .top th:nth-child(2) { width: 24% }
+  .top th:last-child { width: 18% }
+}
+@media screen and (max-width: 385px) {
+  .top th, .top td { padding-inline: 2px }
+  .top thead th { font-size: 12px }
+  .top th:first-child { width: 32% }
+  .top tbody th { font-size: 13px }
+}
