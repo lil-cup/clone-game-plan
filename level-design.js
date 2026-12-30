@@ -317,7 +317,8 @@
   let chosen = Number.isInteger(requested) && requested >= 1 && requested <= levels.length ? requested : 30;
   const lessonName = n => {
     const key = keys.find(k => opening[k] === n);
-    return key ? shortName(key) : DIFFICULTY.levels[n - 1].lesson;
+    const level = levels[n - 1];
+    return key && !level.extraLesson ? shortName(key) : DIFFICULTY.levels[n - 1].lesson;
   };
   pickLesson.add(new Option('Перейти к уроку', ''));
   levels.filter(l => l.lesson).forEach(l => pickLesson.add(new Option('№' + l.n + ' · ' + lessonName(l.n), l.n)));
@@ -392,6 +393,10 @@
     if (learning) {
       heading = 'Сначала показать одно действие';
       advice = intro ? firstMove[intro] : 'Показать действие урока «' + lessonName(n) + '» и проверить подсказку в каждой расстановке.';
+      if (level.extraLesson === 'shuffle') {
+        heading = 'Сначала перемешивание, затем пара';
+        advice = 'Сначала выдай подарок и предложи перемешать панд. После пробы или её пропуска покажи подсказку о паре. ' + firstMove[intro];
+      }
       if (intro && known.length && n < levels.length) advice += ' Это правило можно сочетать с уже изученными после №' + n + '.';
       if (intro && n === levels.length) advice += ' Сочетания с ледником останутся для продолжения кампании.';
       if (rest) advice += ' Сохрани передышку и оставь первый ход очевидным.';
@@ -433,7 +438,7 @@
   $('pick-next').addEventListener('click', () => showStage(chosen + 1));
   document.querySelectorAll('[data-pick]').forEach(button => button.addEventListener('click', () => {
     showStage(Number(button.dataset.pick));
-    if (button.closest('#drafts')) $('pick-role').focus();
+    if (button.closest('#drafts, #booster-lessons')) $('pick-role').focus();
   }));
   pickVariant.addEventListener('change', showActual);
   pickPair.addEventListener('change', showIdea);

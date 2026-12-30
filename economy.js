@@ -142,7 +142,7 @@
   ).join('');
 
   byId('products').innerHTML = costs.map(([symbol, lesson, title, price, info]) => {
-    const level = lesson && levels.find(l => l.lesson === lesson);
+    const level = lesson && levels.find(l => l.lesson === lesson || l.extraLesson === lesson);
     const unlock = level ? '<a href="levels.html#'+level.n+'">С уровня №'+level.n+'</a>' : 'Быстрая покупка';
     const wins = Math.ceil(price/victory);
     return '<article class="'+symbol+'"><div class="item-icon">'+icon(symbol)+'</div><h3>'+title+'</h3><div class="unlock">'+unlock+
