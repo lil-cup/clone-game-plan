@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clone Game · Экономика</title>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="economy.css?v=azure3">
+</head>
+<body>
+<header id="project-header" data-page="economy"></header>
+<script src="shell.js"></script>
+<!-- Рисунки из shop_art.gd, coin_icon.gd, ui.gd и booster_bar.gd в координатах игры. -->
+<svg class="symbols" width="0" height="0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="coin" viewBox="0 0 40 40">
+    <circle cx="20" cy="20" r="20" fill="#48213b"/>
+    <circle cx="20" cy="20" r="17.6" fill="#e9820b"/>
+    <circle cx="20" cy="18.8" r="16.4" fill="#ffc21f"/>
+    <circle cx="20" cy="20" r="13.6" stroke="#ffe36b" stroke-width="1.8" fill="#ed8d11"/>
+    <path d="M6.3 12.5Q10 6 17.5 4.6" stroke="#fff7c0" stroke-width="2.8" fill="none"/>
+    <path d="m20 9 3.2 6.7 7.3.8-5.3 5.2 1.5 7.4-6.7-3.5-6.7 3.5 1.4-7.4-5.2-5.2 7.3-.8Z" fill="#fff39b"/>
+  </symbol>
+  <symbol id="crystal" viewBox="0 0 40 40">
+    <path d="M2 14 10 5h20l8 9-18 22Z" fill="#78e6ff" stroke="#244690" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M3 14h34L20 35Z" fill="#1e8fea"/>
+    <path d="m12 14 8-8 8 8-8 21Z" fill="#51d2fd"/><path d="M12 14h16l-8-8Zm-8-1 6-7h4Z" fill="#ddfcff"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 40 40">
+    <defs><path id="heart-shape" d="M20 9C10-4-5 11 6 23c5 6 11 8 14 14 3-6 9-8 14-14C45 11 30-4 20 9Z" stroke-linejoin="round"/></defs>
+    <use href="#heart-shape" y="1" fill="#bf1958" stroke="#3b1755" stroke-width="4"/>
+    <use href="#heart-shape" y="-1" fill="#bf1958" stroke="#3b1755" stroke-width="4"/>
+    <use href="#heart-shape" y="1" fill="#bf1958"/>
+    <use href="#heart-shape" y="-1" fill="#ff3c73"/>
+    <path d="M20 29C15 22 5 19 8 11 10 5 16 6 20 10 24 6 30 5 32 11 35 19 25 22 20 29Z" fill="#ff487a" stroke="#ff89a9"/>
+    <ellipse cx="11" cy="11" rx="4.3" ry="2.5" transform="rotate(-40 11 11)" fill="#ffebf1"/>
+    <circle cx="17" cy="8" r="1.1" fill="#ffebf1"/>
+  </symbol>
+  <symbol id="slot" viewBox="-40 -40 80 80">
+    <rect x="-29" y="-29" width="49" height="49" rx="13" fill="#fb9228" stroke="#10224d" stroke-width="4" transform="rotate(-14)"/>
+    <g transform="rotate(6)">
+      <rect x="-20" y="-20" width="49" height="49" rx="13" stroke="#10224d" stroke-width="4" fill="#ffdb48"/>
+      <path d="M-9-14H16" stroke="#fff8be" stroke-width="3"/>
+      <path id="plus" d="M-6 5H14M4-5V15" stroke-linecap="round"/>
+      <use href="#plus" stroke="#913814" stroke-width="16"/><use href="#plus" stroke="white" stroke-width="10"/>
+    </g>
+  </symbol>
+  <symbol id="pick" viewBox="-40 -40 80 80">
+    <g transform="rotate(-14)">
+      <g id="paw"><circle cy="9" r="22"/><circle cx="-23" cy="-5" r="10"/><circle cx="-9" cy="-19" r="10"/><circle cx="9" cy="-19" r="10"/><circle cx="23" cy="-5" r="10"/></g>
+      <use href="#paw" stroke="#10224d" stroke-width="8"/><use href="#paw" fill="#dfbadc"/><use href="#paw" y="-3" fill="#fff7ed"/>
+      <defs><g id="pad"><circle r="6" fill="#bd3971"/><circle cy="-1" r="5.2" fill="#ff73a7"/><circle cx="-2" cy="-2" r="1.5" fill="#ffd8eb"/></g></defs>
+      <use href="#pad" x="-23" y="-7"/><use href="#pad" x="-9" y="-21"/><use href="#pad" x="9" y="-21"/><use href="#pad" x="23" y="-7"/><use href="#pad" transform="translate(0 10) scale(2)"/>
+    </g>
+  </symbol>
+  <symbol id="shuffle" viewBox="-36 -36 72 72">
+    <g stroke-linecap="round" stroke-linejoin="round" transform="rotate(-7)">
+      <defs><g id="turn">
+        <path d="M-20-6 A21 21 0 0 1 17-13" fill="none" stroke="#10224d" stroke-width="19"/>
+        <path d="M7-10 29-24 30 0Z" stroke="#10224d" stroke-width="8"/>
+        <path d="M-20-6 A21 21 0 0 1 17-13" fill="none" stroke="currentColor" stroke-width="12"/>
+        <path d="M7-10 29-24 30 0Z" fill="currentColor" stroke="currentColor"/>
+      </g></defs>
+      <use href="#turn" color="#ffe15a" transform="rotate(180)"/>
+      <use href="#turn" color="white"/>
+    </g>
+  </symbol>
+  <defs>
+    <g id="disc">
+      <rect x="-29" y="-10" width="58" height="22" rx="11" fill="#d97615" stroke="#352343" stroke-width="3"/>
+      <ellipse cy="-5" rx="27" ry="8" fill="#fff0a0"/><ellipse cy="-5" rx="21" ry="5" fill="#ffc13c"/>
+    </g>
+    <g id="stack"><use href="#disc"/><use href="#disc" y="-12"/></g>
+    <g id="pile"><use href="#stack"/><use href="#stack" y="-24"/></g>
+  </defs>
+  <symbol id="gold-1" viewBox="0 0 180 132">
+    <use href="#stack" x="122" y="102"/>
+    <use href="#coin" x="29" y="63" width="56" height="56"/><use href="#coin" x="67" y="29" width="72" height="72"/>
+  </symbol>
+  <symbol id="gold-2" viewBox="0 0 180 132">
+    <use href="#pile" x="102" y="94"/><use href="#disc" x="102" y="46"/>
+    <use href="#stack" x="55" y="107"/><use href="#disc" x="55" y="83"/>
+    <use href="#coin" x="96" y="58" width="56" height="56"/>
+  </symbol>
+  <symbol id="gold-3" viewBox="0 0 180 132">
+    <g stroke="#352343" fill="none"><path d="M40 55a44 44 0 0 1 88 0" stroke-width="16"/>
+      <path d="M40 55a44 44 0 0 1 88 0" stroke="#72b854" stroke-width="9"/>
+      <path d="M22 53H144L128 111H38Z" stroke-width="6" fill="#39967b"/>
+      <rect x="17" y="49" width="132" height="23" rx="11" fill="#98d95b" stroke-width="4"/>
+      <path d="M40 92H122" stroke="#78ce8d" stroke-width="8"/>
+    </g>
+    <use href="#coin" x="35.5" y="28.5" width="49" height="49"/><use href="#coin" x="71.5" y="15.5" width="55" height="55"/><use href="#coin" x="114" y="73" width="46" height="46"/>
+  </symbol>
+  <symbol id="gold-4" viewBox="0 0 180 132">
+    <rect x="26" y="13" width="128" height="70" rx="22" fill="#ac5333" stroke="#352343" stroke-width="5"/>
+    <rect x="36" y="24" width="108" height="46" rx="13" fill="#622f34" stroke="#352343" stroke-width="3"/>
+    <use href="#stack" x="65" y="64"/><use href="#stack" x="112" y="64"/><use href="#disc" x="112" y="40"/>
+    <g stroke="#352343" stroke-width="5">
+      <rect x="23" y="60" width="134" height="54" rx="11" fill="#ed8344"/>
+      <rect x="19" y="60" width="142" height="16" rx="6" fill="#ffc13c"/>
+      <rect x="75" y="65" width="30" height="30" rx="8" fill="#fff0a0"/>
+    </g>
+    <circle cx="90" cy="79" r="5" fill="#352343"/>
+    <use href="#coin" x="24" y="67" width="52" height="52"/><use href="#coin" x="114" y="80" width="42" height="42"/>
+  </symbol>
+  <symbol id="gold-5" viewBox="0 0 180 132">
+    <rect x="42" y="10" width="112" height="103" rx="16" fill="#8792d7" stroke="#352343" stroke-width="5"/>
+    <rect x="54" y="22" width="87" height="79" rx="10" fill="#382c70" stroke="#352343" stroke-width="4"/>
+    <use href="#pile" x="106" y="75"/>
+    <rect x="13" y="24" width="64" height="94" rx="11" fill="#bacafc" stroke="#352343" stroke-width="5"/>
+    <circle cx="44" cy="69" r="19" fill="#352343"/><circle cx="44" cy="69" r="13" fill="#7774c8"/><circle cx="44" cy="69" r="6" fill="#eff6ff"/>
+    <use href="#coin" x="73" y="46" width="64" height="64"/><use href="#coin" x="123" y="87" width="38" height="38"/>
+  </symbol>
+  <symbol id="gold-6" viewBox="0 0 180 132">
+    <use href="#pile" x="55" y="87"/><use href="#pile" x="125" y="87"/>
+    <path d="M38 22 70 37 90 7 110 37 142 22 130 73H50Z" fill="#ffc13c" stroke="#352343" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="44" y="56" width="92" height="20" rx="8" fill="#d97615" stroke="#352343" stroke-width="4"/>
+    <use href="#crystal" x="75" y="25" width="30" height="30"/>
+    <use href="#coin" x="16.5" y="73.5" width="49" height="49"/><use href="#coin" x="56" y="49" width="68" height="68"/><use href="#coin" x="114.5" y="73.5" width="49" height="49"/>
+  </symbol>
+  <symbol id="life-1" viewBox="0 0 180 132">
+    <use href="#heart" x="32" y="6" width="116" height="116"/>
+  </symbol>
+  <symbol id="life-2" viewBox="0 0 180 132">
+    <use href="#heart" x="12" y="25" width="72" height="72"/><use href="#heart" x="96" y="25" width="72" height="72"/>
+    <use href="#heart" x="41" y="30" width="98" height="98"/>
+  </symbol>
+  <symbol id="life-3" viewBox="0 0 180 132">
+    <use href="#heart" x="58" y="4" width="64" height="64"/>
+    <use href="#life-2" width="180" height="132"/>
+  </symbol>
+</svg>
+
+<main class="project-main">
+  <div class="page-head">
+    <h1 class="page-title">Экономика</h1>
+    <nav class="sections" aria-label="Разделы экономики">
+      <a href="#shop">Магазин</a>
+      <a href="#rewards">Награды за уровни</a>
+      <a href="#prices">Бустеры и жизни</a>
+      <a href="#daily">Календарь</a>
+      <a href="#speed">Ускорение ×2</a>
+    </nav>
+  </div>
+  <p class="page-lead" id="summary"></p>
+  <noscript>Включи JavaScript для показа пакетов и расчёта наград по уровням кампании.</noscript>
+
+  <section class="store" id="shop" aria-labelledby="shop-title">
+    <div class="canopy" aria-hidden="true"></div>
+    <div class="shelf">
+      <div class="store-intro">
+        <div>
+          <h2 id="shop-title">Магазин</h2>
+          <p>За монеты можно купить жизни. Цены в рублях показаны для примера, оплата отключена.</p>
+        </div>
+        <label class="compare-toggle">
+          <input type="checkbox" id="comparison" aria-controls="coin-packs life-packs">
+          <span>Сравнить цены</span>
+        </label>
+      </div>
+      <article class="pass" aria-labelledby="pass-title">
+        <img class="ticket" src="media/panda_pass.png" width="1536" height="1024" alt="">
+        <h3 id="pass-title">Панда пропуск</h3>
+        <div class="pass-price"><strong>499 ₽</strong><span>Макет</span></div>
+        <ul class="benefits">
+          <li>
+            <svg aria-hidden="true" viewBox="0 0 40 40"><use href="#coin"/></svg>
+            <span>х2 награды <span>за уровни</span></span>
+          </li>
+          <li>
+            <img src="media/speed_boost.png" alt="" width="320" height="320">
+            <span>Бустер <span>скорости</span></span>
+          </li>
+          <li>
+            <div class="pass-boosters" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><use href="#slot"/></svg>
+              <svg viewBox="0 0 40 40"><use href="#pick"/></svg>
+              <svg viewBox="0 0 40 40"><use href="#shuffle"/></svg>
+            </div>
+            <span>По 5 шт. каждого <span>бустера.</span></span>
+          </li>
+        </ul>
+      </article>
+      <div class="offers">
+        <article class="offer-group" aria-labelledby="coins-title">
+          <div class="offer-title"><h3 id="coins-title">Пакеты монет</h3><span>Макет</span></div>
+          <ul class="packs" id="coin-packs"></ul>
+        </article>
+        <article class="offer-group" id="lives" aria-labelledby="lives-title">
+          <div class="offer-title"><h3 id="lives-title">Жизни</h3><span class="active">За монеты</span></div>
+          <ul class="packs" id="life-packs"></ul>
+        </article>
+      </div>
+      <p class="compare-note" id="compare-note" hidden>Цена за 1 000 монет или одну жизнь рассчитана для каждого пакета. Выгода указана относительно самого маленького пакета в группе и округлена до целого процента.</p>
+      <div class="offer-title"><h3 id="sets-title">Наборы</h3><span>Макет</span></div>
+      <ul class="sets" id="sets" aria-labelledby="sets-title"></ul>
+      <div class="store-info">
+        <p><strong>Вход в магазин.</strong> Из меню он доступен с <a href="levels.html#15">уровня №15</a>. Если монет на бустер не хватает, магазин откроется даже раньше. Игра и таймер встают на паузу. Красный крестик в правом верхнем углу остаётся на месте при прокрутке. Нажми его, чтобы вернуться в меню или продолжить раунд с того же хода.</p>
+        <p><strong>Запас жизней.</strong> При покупке 5 жизней все они прибавятся к запасу. Если было 3, станет 8. Сначала тратятся жизни сверх пяти. Автоматически запас пополняется только до 5.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="top" id="rewards">
+    <section class="panel calculator" aria-labelledby="calc-title">
+      <h2 id="calc-title">Награды за уровни</h2>
+      <div class="choose">
+        <label for="number">Уровень</label>
+        <input id="number" type="number" min="1" inputmode="numeric" step="1">
+        <span id="limit"></span>
+        <a id="open" href="levels.html">Открыть уровень ↗</a>
+      </div>
+      <input id="range" type="range" min="1" step="1" aria-label="Выбери уровень">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="level-line">
+          <div><h3 id="level"></h3><span id="tier"></span></div>
+          <div class="numbers" id="prize"></div>
+        </div>
+        <div id="through"></div>
+        <div class="numbers total" id="earned"></div>
+      </div>
+      <p class="subtle">В расчёте только первые победы. Расходы и награды календаря считаются отдельно.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="rate-title">
+      <h2 id="rate-title">Кристаллы за первую победу</h2>
+      <table>
+        <thead><tr><th scope="col">Тип уровня</th><th scope="col">Уровней</th><th scope="col">За победу</th><th scope="col">Всего</th></tr></thead>
+        <tbody id="rates"></tbody>
+      </table>
+      <p class="subtle">За уровень с таймером всегда дают один кристалл. Доплаты за сложность нет. <a id="timed"></a></p>
+    </section>
+  </div>
+
+  <section class="panel prices" id="prices" aria-labelledby="prices-title">
+    <h2 id="prices-title">Бустеры и жизни за монеты</h2>
+    <p>При знакомстве с каждым бустером игрок получает <strong>3 бесплатных заряда</strong>. Дальше можно покупать по одному. Под ценой показано, сколько первых побед потребуется, если копить с нуля без календаря.</p>
+    <div class="products" id="products"></div>
+    <div class="purchase">
+      <h3>Как купить бустер в раунде</h3>
+      <p>Когда запас закончится, нажми «+» на бустере. Появятся значок, описание и цена. Нажми на цену, чтобы купить один заряд. Чтобы его использовать, нажми на бустер ещё раз.</p>
+      <p>Если монет мало, поверх уровня откроется <a href="#shop">магазин</a>. Нажми на крестик справа вверху, чтобы вернуться к тому же ходу без потери жизни.</p>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <section class="panel" id="daily" aria-labelledby="daily-title">
+      <div class="edition"><h2 id="daily-title">Ежедневные награды</h2><span><a href="https://pandaball.space/" target="_blank" rel="noopener noreferrer" aria-label="Открыть тестовую сборку 0.0.4 на pandaball.space">Сборка 0.0.4 ↗</a></span></div>
+      <p>Календарь доступен с <a href="levels.html#10">уровня №10</a>. Нажми на подарок сегодняшнего дня. Награда зачислится сразу, с коротким эффектом. Получить её можно раз в день по местному времени устройства.</p>
+      <ol id="days"></ol>
+      <p class="cycle" id="cycle"></p>
+      <p class="subtle">Если пропустить день, отсчёт продолжится с того же места. После седьмого получения цикл начинается заново.</p>
+      <div class="rule"><h3>Пример после №10</h3><p>За первые 10 побед игрок получит 400 монет. С подарком первого дня у него будет 600 монет. После покупки места на ленте за 300 останется 300.</p></div>
+      <div class="rule"><h3>Когда возвращаются жизни</h3><p>На старте 5 жизней. С уровня №2 поражение, подтверждённый выход или перезапуск из паузы стоят одну жизнь. Каждые 24 часа возвращается одна жизнь, пока их меньше пяти. Отсчёт идёт и при закрытой игре. <a href="#lives">Купленные жизни</a> могут поднять запас выше пяти.</p></div>
+    </section>
+    <section class="panel" id="rules" aria-labelledby="rules-title">
+      <div id="speed">
+        <div class="edition"><h2 id="rules-title">Ускорение ×2</h2><span><a href="https://pandaball.space/" target="_blank" rel="noopener noreferrer" aria-label="Открыть тестовую сборку 0.0.4 на pandaball.space">Сборка 0.0.4 ↗</a></span></div>
+        <p>Ручное ускорение открывается с <a href="levels.html#15">уровня №15</a> вместе с <a href="#shop">магазином</a>. В меню один раз появится предложение попробовать ×2. Если закрыть окно, пробу можно запустить позже кнопкой ×2.</p>
+        <p>Проба даёт <strong>30 минут</strong> с момента запуска. Если закрыть игру, отсчёт продолжится.</p>
+        <p class="bonus"><strong>Подарок четвёртого дня.</strong> Если получить его до первой пробы, даже раньше №15, минуты сохранятся до запуска. С одним подарком проба продлится 60 минут. Во время пробы подарок добавит 30 минут к остатку. После её окончания подарок запустит ×2 сразу на 30 минут.</p>
+        <p>Купить ×2 навсегда можно только после окончания пробы. Цена — <strong id="speed-cost"></strong>. Кристаллы списываются один раз. У тех, кто уже купил ×2, доступ сохраняется. Сброс уровней не даёт повторную пробу.</p>
+        <p>В макете <a href="#pass-title">«Панда пропуск»</a> предусмотрен бессрочный доступ к ×2.</p>
+        <div class="gem-budget">
+          <div id="gem-balance"></div>
+          <progress id="gem-meter" aria-labelledby="gem-balance"></progress>
+          <p id="gem-gap"></p>
+        </div>
+        <p>На уровнях с таймером ручной режим отключён. Последние пять панд ускоряются автоматически и бесплатно, даже без пробы или покупки. Сам таймер идёт как обычно.</p>
+      </div>
+      <div class="rule"><h3>Повтор и сброс</h3><p>За повторную победу награда не дублируется. Сброс уровней сохраняет баланс, запас бустеров, уже полученные подарки и отметки календаря. В тестовом режиме баланс отдельный и действует до выхода из него. Путь в меню — «Настройки» → «Для разработчика» → «Тестовый режим».</p></div>
+    </section>
+  </div>
+  <footer><a href="#project-header">↑ К началу</a><a href="#shop">К витрине ↑</a></footer>
+</main>
+<script src="campaign.js?v=levels140"></script>
+<script src="economy.js?v=azure3"></script>
+</body>
+</html>

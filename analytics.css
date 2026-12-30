@@ -1,0 +1,129 @@
+.project-main { max-width: 1280px }
+.heading, .links, .path, h3 { display: flex; flex-wrap: wrap; align-items: center }
+.heading { justify-content: space-between; gap: 14px; margin-bottom: 20px }
+.page-lead { margin: 8px 0 0 }
+.counter { padding: 11px 16px; border-radius: 12px; color: white; text-decoration: none; background: var(--accent); font-weight: 650 }
+.counter:hover { background: #4e32c2 }
+.status { padding: 16px 21px; border-radius: 16px; background: #fff3da; color: #624407 }
+.status p { margin: 4px 0 0 }
+.layout, .examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px }
+.wide { grid-column: 1 / -1 }
+.panel { min-width: 0; overflow-wrap: anywhere }
+h2 { margin: 0; letter-spacing: -.025em; font-size: clamp(20px, 2vw, 24px); line-height: 1.22 }
+h3 { gap: 9px; font-size: 17px; line-height: 1.3; margin: 20px 0 0 }
+.panel p { color: var(--muted); margin: 10px 0 0 }
+.panel b { color: var(--ink) }
+.links { gap: 8px 20px; font-size: 14px; font-weight: 600 }
+.panel .links { margin-top: 18px }
+.report { color: #fff; background: radial-gradient(ellipse at 100% 0%, #4f4589, transparent 70%), #262a49 }
+.report a, .report span { color: #d3cbff }
+.panel .route { color: #fff; margin-top: 18px; font-size: 16px; font-weight: 650 }
+.report b { color: white }
+.report .report-link { display: inline-block; margin-top: 12px; padding: 11px 15px; border-radius: 12px; background: #e4dfff; color: #372b77; text-decoration: none; font-weight: 650 }
+.report .report-link:hover { background: white }
+ol { list-style: none; padding: 0; margin: 22px 0; counter-reset: steps }
+li { padding-left: 42px; margin: 16px 0; position: relative; color: #edf0ff; counter-increment: steps }
+li::before { content: counter(steps); position: absolute; left: 0; width: 30px; text-align: center; border-radius: 10px; background: #e4dfff; color: #372b77; line-height: 30px; font-weight: 700 }
+code { font-size: .94em }
+.marker { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 14px 0 }
+dt { font-weight: 650; color: #392894 }
+dd { margin: 0; color: var(--muted) }
+.panel .warning { padding: 12px 14px; border-radius: 12px; background: #f3f1ff; color: #393060 }
+.examples { margin: 16px 0; gap: 12px }
+.examples > div { background: #f3f1ff; border-radius: 16px; padding: 18px }
+.examples > div + div { background: #e5f7f2 }
+.examples h3 { margin: 0 }
+.path { gap: 8px; margin: 12px 0; color: #4f4691 }
+.path span { padding: 5px 10px; border-radius: 8px; font-weight: 600; background: white; color: #292a52; font-size: 14px }
+table { margin-top: 14px; width: 100%; border-collapse: collapse; text-align: left; font-size: 14px }
+th,td { vertical-align: top; padding: 11px 0; border-top: 1px solid var(--line); color: var(--muted) }
+th:first-child { width: 34%; padding-right: 14px; color: var(--ink) }
+thead th { border-top: none; padding-top: 0 }
+@media(max-width: 900px) { .layout { grid-template-columns: minmax(0,1fr) } }
+@media(max-width: 680px) { .examples { grid-template-columns: minmax(0,1fr) } }
+@media(max-width: 420px) {
+  .examples > div { padding: 13px }
+  .path { font-size: 13px; gap: 4px }
+  .path span { padding: 5px 6px; font-size: 13px }
+  .marker { display: block }
+  .marker dd { margin: 0 0 9px }
+  th:first-child { width: 37%; padding-right: 7px }
+}
+@media print {
+  #project-header { display: none }
+  body { background: white; font-size: 10pt }
+  main.project-main { padding: 0 }
+  .layout { display: block }
+  .panel { break-inside: avoid; border: 0; padding: 14px 0 }
+  .status, .report, .counter, .report b, .report li, .report span, .panel .route, .report a { background: none; color: var(--ink) }
+  .counter, .status { padding: 0 }
+  .heading { margin-bottom: 8px }
+}
+.devices { table-layout: fixed }
+.devices th:first-child { width: 23% }
+.devices tr > * + * { padding-inline: 10px }
+.devices thead th { color: var(--ink) }
+.devices tbody td:nth-child(2) { background: #f0faf7 }
+.devices tbody td:nth-child(3) { background: #f6f5ff }
+@media(max-width: 580px) {
+  .devices { font-size: 13px; line-height: 1.4 }
+  .devices tr > * + * { padding-inline: 5px }
+  .devices th:first-child { width: 26%; padding-right: 4px }
+}
+[id] { scroll-margin-top: 16px }
+.sections { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0 }
+.sections a { padding: 10px 14px; color: #4b3b93; background: #eae7ff; font-weight: 650; border-radius: 12px; text-decoration: none }
+.sections a:hover { background: #dcd7ff; text-decoration: underline }
+.routes { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin: 18px 0 }
+.routes > div { background: #262a49; color: white; padding: 20px; border-radius: 16px; display: flex; flex-direction: column }
+.routes > div:nth-child(2) { background: #403679 }
+.routes > div:nth-child(3) { background: #154e55 }
+.routes h3 { margin-top: 0 }
+.routes p { color: #f0f3ff; margin: 10px 0 16px }
+.routes a { margin-top: auto; color: white; font-weight: 650 }
+.goals, .events { width: 100%; table-layout: fixed; font-size: 15px }
+.goals tr > *, .events tr > * { padding: 13px 15px }
+.events tr > :first-child { width: 29% }
+.events tr > :nth-child(2) { width: 37% }
+.events thead th, .goals thead th { border-top: 0; background: #eaeef6; color: #333c56 }
+.goals code { display: block; margin-top: 5px; user-select: all; color: #5440b2; font-size: 13px; font-weight: 550; line-height: 1.4 }
+.goals .start > * { border-top: 2px solid #c6cfe1 }
+.goals tbody tr:nth-child(even), .events tbody tr:nth-child(even) { background: #f7f9fc }
+.goals tbody tr:hover, .events tbody tr:hover { background: #f3f0ff }
+.inventory .pill { color: #126049; background: #dff6ee }
+.inventory .reserve { vertical-align: middle; color: #7a4806; background: #fff0cf }
+.reserve-list th:first-child { width: 32% }
+.reserve-list tr > * { padding-block: 9px }
+.reserve-list tr > :last-child { width: 21%; text-align: right }
+.reserve-list code { margin-top: 0 }
+.back { text-align: center; margin: 22px 0 0; font-weight: 650 }
+@media (max-width: 930px) {
+  .routes { grid-template-columns: minmax(0,1fr) }
+  .routes > div { padding: 16px }
+  .routes p { margin: 6px 0 10px }
+  .events tr > *, .goals tr > * { padding: 10px }
+}
+@media (max-width: 760px) {
+  .events, .goals, .events tbody, .goals tbody, .events tr, .goals tr { display: block }
+  .events thead, .goals thead { position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px }
+  .events tr, .goals tr { padding: 12px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 8px }
+  .events tr > *, .goals tr > *, .events tr > :first-child, .events tr > :nth-child(2), .reserve-list th:first-child, .reserve-list tr > :last-child { display: block; padding: 0; width: auto; text-align: left; border: 0 }
+  .events td, .goals td { margin-top: 5px }
+  .events .start > *, .goals .start > * { border: 0 }
+  .events tr > :last-child { font-size: 14px; color: #4b406d }
+  .reserve-list tbody tr { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 5px }
+  .reserve-list td { margin: 0 }
+  .reserve-list tr > :last-child { grid-column: 2; grid-row: 1; text-align: right }
+  .reserve-list tr > :nth-child(2) { grid-column: 1/-1 }
+  .sections a { font-size: 14px; padding: 10px }
+}
+@media print {
+  .sections, .back { display: none }
+  h2, h3 { break-after: avoid }
+  .panel.wide { break-inside: auto }
+  .routes > div { border: 1px solid #c6cfe1; color: var(--ink); background: white !important }
+  .routes a, .routes p { color: var(--ink) }
+  .events, .goals, .devices { font-size: 10pt }
+  tr, .routes > div { break-inside: avoid }
+  .events tr > *, .goals tr > * { padding: 7px }
+}

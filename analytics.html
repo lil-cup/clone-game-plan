@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аналитика · Panda Ball</title>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="analytics.css">
+</head>
+<body>
+<header id="project-header" data-page="analytics"></header>
+<script src="shell.js"></script>
+<main class="project-main">
+  <div class="heading">
+    <div>
+      <h1 class="page-title">Аналитика Panda Ball</h1>
+      <p class="page-lead">Как читать отчёты по сайту и установленной веб-версии игры (PWA).</p>
+    </div>
+    <a class="counter" href="https://metrika.yandex.ru/settings?tab=common&amp;id=116429582" target="_blank" rel="noopener noreferrer">Настройки счётчика №116429582 ↗</a>
+  </div>
+  <aside class="status">
+    <strong>В Метрике создана и проверена 21 цель</strong>
+    <p>На <a href="https://pandaball.space/" target="_blank" rel="noopener noreferrer">pandaball.space</a> опубликована версия 0.0.4. Один счётчик Яндекс Метрики запускается в браузере и PWA только после согласия игрока. В отдельном приложении для Mac счётчика нет.</p>
+    <p>В «Конверсиях» подтверждены две цели — «Открыл игру» (game_open) и «Уровень пройден» (level_complete). Установку и первый запуск PWA на Android и iPhone ещё предстоит проверить. Бустеры и покупки в реальных отчётах пока не проверяли.</p>
+    <p><b>Режим запуска.</b> В полноэкранном Chrome при одинаковых условиях 0.0.3 определяла вкладку как «PWA», а 0.0.4 — как «Браузер». На опубликованной игре отладчик показал отправку game_open. Появление нового значения режима запуска в отчёте ещё не подтверждено.</p>
+  </aside>
+  <nav class="sections" aria-label="Разделы аналитики">
+    <a href="#reports">Где смотреть</a>
+    <a href="#goals">Цели игры</a>
+    <a href="#shop">Клики в магазине</a>
+    <a href="#future">Будущие покупки</a>
+    <a href="#devices">Сайт и PWA</a>
+    <a href="#numbers">Как считать людей</a>
+  </nav>
+
+  <div class="layout">
+    <section class="panel wide overview" aria-labelledby="reports">
+      <h2 id="reports">Какой отчёт открыть</h2>
+      <p>Выберите счётчик <b>Panda Ball №116429582</b> и период с момента подключения. В разделе <b>Отчёты → Содержание</b> откройте нужную таблицу.</p>
+      <div class="routes">
+        <div>
+          <h3>Параметры визитов</h3>
+          <p>Сравните «Браузер» и «PWA», добавьте группировку по ОС. Для проверки метки оставьте только PWA.</p>
+          <a href="#report">Как сравнить запуски ↓</a>
+        </div>
+        <div>
+          <h3>Параметры цели</h3>
+          <p>Выберите «Уровень пройден». Кнопками со стрелками слева от строк раскройте дерево до номера уровня, типа прохождения и расстановки.</p>
+          <a href="https://metrika.yandex.ru/stat/goal_params?id=116429582&amp;period=today&amp;group=dekaminute" target="_blank" rel="noopener noreferrer">Открыть «Параметры цели» за сегодня ↗</a>
+        </div>
+        <div>
+          <h3>Параметры событий</h3>
+          <p>Откройте «Магазин». Сравните товары, источник входа, результат нажатия и способ закрытия.</p>
+          <a href="#shop">Как отличить покупку ↓</a>
+        </div>
+      </div>
+      <h3>Сколько раз прошли уровни</h3>
+      <p class="links"><a href="https://metrika.yandex.ru/stat/conversion_rate?id=116429582&amp;period=today&amp;group=dekaminute&amp;goalsConversionViewKind=Factoid&amp;search=Уровень+пройден" target="_blank" rel="noopener noreferrer">«Конверсии» · Уровень пройден за сегодня ↗</a></p>
+      <p>Выберите <b>«Статистика · Показатели»</b>. На карточке «Уровень пройден» посмотрите число в строке <b>«Достижения цели»</b>. Если нажать на саму ссылку, откроется «Посещаемость». «Целевые визиты» показывают, в скольких визитах была победа. За один визит игрок может пройти несколько уровней.</p>
+      <p class="warning">В отчёте «Параметры цели» подтверждена разбивка «Уровень пройден» → «Уровень» → 1 → «Первое» → «Расстановка 1». За период «Неделя» видны отдельные строки уровней с 1 по 6. Число событий включает повторные прохождения. Для количества посетителей смотрите отдельную колонку «Посетители». Ссылки открывают сегодняшний день. Чтобы посмотреть более ранние прохождения, смените период.</p>
+    </section>
+
+    <section class="panel wide inventory" aria-labelledby="goals">
+      <h2 id="goals">21 цель Яндекс Метрики</h2>
+      <p>В счётчике Panda Ball для каждой строки создана отдельная цель с условием «Точное совпадение». Дублей нет. Идентификатор для <a href="https://yandex.ru/support/metrica/ru/objects/reachgoal" target="_blank" rel="noopener noreferrer"><code>reachGoal</code> ↗</a> копируйте целиком, сохраняя регистр и подчёркивания.</p>
+      <h3>Запуски, игра и жизни <span class="pill">11 активных целей · 0.0.4</span></h3>
+      <p><b>Отчёты → Содержание → Параметры цели.</b> Для победы раскройте строку «Уровень», затем номер и «Первое» или «Повторное». Внутри будет строка «Расстановка N». Для бустера выберите его цель и раскройте «Уровень» до номера.</p>
+      <p>Для начала попытки, отдельных кликов и ускорения ×2 целей нет. Для трёх бустеров исключены учебные применения, тестовый режим, повтор обучения и отмена действия.</p>
+      <table class="events goals" aria-labelledby="goals">
+        <thead><tr><th scope="col">Цель и идентификатор</th><th scope="col">Когда срабатывает</th><th scope="col">Что исключаем</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Открыл игру<code>game_open</code></th><td>Первое появление главного меню после согласия. Один раз за загрузку игры.</td><td>Возврат в меню, пробуждение вкладки и нажатие «Играть» не дают ещё одно открытие.</td></tr>
+          <tr><th scope="row">PWA · Подтвердил установку на Android<code>pwa_install_android</code></th><td>Браузер сообщил о подтверждении установки PWA на Android.</td><td>Показ предложения, отказ или появление значка без сообщения браузера не засчитываются.</td></tr>
+          <tr><th scope="row">PWA · Первый запуск на Android<code>pwa_first_android</code></th><td>Первое открытие PWA на Android после подключения аналитики в этом хранилище.</td><td>Повторный запуск с сохранённой отметкой и вход через браузер исключены.</td></tr>
+          <tr><th scope="row">PWA · Первый запуск на iOS<code>pwa_first_ios</code></th><td>Первое открытие PWA на iOS или iPadOS после подключения аналитики в этом хранилище.</td><td>Установка значка, запуск в Safari и повторное открытие с сохранённой отметкой исключены.</td></tr>
+          <tr class="start"><th scope="row">Уровень пройден<code>level_complete</code></th><td>Победа в кампании. Путь в отчёте — «Уровень» → номер → «Первое» или «Повторное» → «Расстановка N».</td><td>Начало попытки, проигрыш, выход, тестовый режим и повтор обучения исключены.</td></tr>
+          <tr class="start"><th scope="row">Бустер · Добавил место на ленте<code>booster_slot</code></th><td>Место действительно добавлено. «Уровень» → номер в кампании.</td><td>Покупка заряда без применения не учитывается.</td></tr>
+          <tr><th scope="row">Бустер · Выбрал любую панду<code>booster_pick</code></th><td>Панда выбрана, бустер использован. «Уровень» → номер в кампании.</td><td>Открытие режима выбора и отмена исключены.</td></tr>
+          <tr><th scope="row">Бустер · Перемешал панд<code>booster_shuffle</code></th><td>Бустер применён к очереди. «Уровень» → номер в кампании.</td><td>Нажатие на плюс и покупка заряда исключены.</td></tr>
+          <tr class="start"><th scope="row">Купил 1 жизнь за монеты<code>purchase_lives_1</code></th><td>Списано 500 монет и выдана 1 жизнь в магазине или через быструю покупку.</td><td>При нехватке монет, отмене или бесплатном пополнении цель не срабатывает.</td></tr>
+          <tr><th scope="row">Купил 5 жизней за монеты<code>purchase_lives_5</code></th><td>В магазине списано 2 000 монет и выдано 5 жизней.</td><td>Без списания или выдачи событие не отправляется.</td></tr>
+          <tr><th scope="row">Купил 10 жизней за монеты<code>purchase_lives_10</code></th><td>В магазине списано 3 500 монет и выдано 10 жизней.</td><td>Без списания или выдачи событие не отправляется.</td></tr>
+        </tbody>
+      </table>
+      <p class="warning">Первый запуск PWA считается один раз в конкретном хранилище. Если хранилище недоступно, игра не отправляет цель первого запуска. У приложения, установленного раньше, он возможен при первом входе после подключения счётчика. Очистка данных может привести к повторному учёту.</p>
+    </section>
+
+    <section class="panel wide" aria-labelledby="shop">
+      <h2 id="shop">Клики в магазине и покупки</h2>
+      <p><b>Отчёты → Содержание → Параметры событий → Магазин.</b> Игра передаёт нажатия через <code>params</code>. Раскройте товар с ценой или «Закрыть», затем источник «Меню» или «Уровень» и результат.</p>
+      <table class="events" aria-labelledby="shop">
+        <thead><tr><th scope="col">Действие</th><th scope="col">Результат в отчёте</th><th scope="col">Когда есть покупка</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Выбрали 1, 5 или 10 жизней</th><td>«Куплено» либо «Не хватает монет».</td><td>Только после списания монет и выдачи жизней срабатывает цель нужного пакета.</td></tr>
+          <tr><th scope="row">Нажали на цену в рублях</th><td>«Оплата недоступна» для конкретного пропуска, пакета монет или набора.</td><td>Деньги не списываются, игра ничего не выдаёт.</td></tr>
+          <tr><th scope="row">Дважды нажали на пакет жизней</th><td>«Повторное нажатие», если сработала защита от двойного нажатия.</td><td>Вторая покупка не происходит.</td></tr>
+          <tr><th scope="row">Выбрали «Закрыть»</th><td>«Крестик» или «Назад».</td><td>Закрытие не создаёт цель покупки.</td></tr>
+        </tbody>
+      </table>
+      <h3>Откуда пришла покупка жизней</h3>
+      <p>В отчёте «Параметры цели» выберите нужный пакет и раскройте <b>«Источник покупки»</b>. «Меню» и «Уровень» показывают, откуда открыли магазин. У цели «Купил 1 жизнь за монеты» есть ещё один источник — «Быстрая покупка».</p>
+      <div class="examples">
+        <div><h3>Через сердце или «Нет жизней»</h3><p>Игрок в меню потратил 500 монет и получил жизнь. В целях одна покупка с источником «Быстрая покупка». В «Магазине» клика нет.</p></div>
+        <div><h3>Через витрину из меню</h3><p>Игрок купил 5 жизней за 2 000 монет и закрыл окно крестиком. В событиях видны покупка и закрытие. В целях одна покупка с источником «Меню».</p></div>
+      </div>
+    </section>
+
+    <section class="panel wide inventory" aria-labelledby="future">
+      <h2 id="future">Покупки за рубли <span class="pill reserve">10 целей · без отправки</span></h2>
+      <p>Все десять целей созданы в Метрике. Игра не отправляет их до подключения оплаты. В будущем основанием для цели станет подтверждённая покупка. Нажатие на макет остаётся в параметрах событий.</p>
+      <table class="reserve-list goals" aria-labelledby="future">
+        <thead><tr><th scope="col">Товар</th><th scope="col">Идентификатор</th><th scope="col">Цена в макете</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Панда пропуск</th><td><code>purchase_panda_pass</code></td><td>499 ₽</td></tr>
+          <tr class="start"><th scope="row">1 000 монет</th><td><code>purchase_coins_1000</code></td><td>49 ₽</td></tr>
+          <tr><th scope="row">5 000 монет</th><td><code>purchase_coins_5000</code></td><td>199 ₽</td></tr>
+          <tr><th scope="row">10 000 монет</th><td><code>purchase_coins_10000</code></td><td>349 ₽</td></tr>
+          <tr><th scope="row">25 000 монет</th><td><code>purchase_coins_25000</code></td><td>699 ₽</td></tr>
+          <tr><th scope="row">50 000 монет</th><td><code>purchase_coins_50000</code></td><td>1 199 ₽</td></tr>
+          <tr><th scope="row">100 000 монет</th><td><code>purchase_coins_100000</code></td><td>1 999 ₽</td></tr>
+          <tr class="start"><th scope="row">Маленький набор</th><td><code>purchase_bundle_small</code></td><td>199 ₽</td></tr>
+          <tr><th scope="row">Средний набор</th><td><code>purchase_bundle_medium</code></td><td>399 ₽</td></tr>
+          <tr><th scope="row">Ультра набор</th><td><code>purchase_bundle_ultra</code></td><td>899 ₽</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel report" aria-labelledby="report">
+      <h2 id="report">Как сравнить запуски</h2>
+      <p class="route">Отчёты <span>→</span> Содержание <span>→</span> Параметры визитов</p>
+      <a class="report-link" href="https://metrika.yandex.ru/stat/user_vars?id=116429582" target="_blank" rel="noopener noreferrer">Открыть отчёт «Параметры визитов» ↗</a>
+      <ol>
+        <li>Войдите в Метрику с доступом к <b>Panda Ball</b>. Выберите период с момента подключения счётчика.</li>
+        <li>Раскройте <b>«Режим запуска»</b>. Сравните визиты в строках «Браузер» и «PWA». При сравнении со старыми визитами учитывайте ошибку полноэкранного режима в 0.0.3.</li>
+        <li>Для сравнения платформ добавьте группировку по <b>операционной системе</b> или выберите сегмент Android либо iOS. ОС определяет Метрика.</li>
+        <li>Чтобы проверить метку, оставьте визиты с режимом <b>«PWA»</b> и раскройте параметр «Метка браузера».</li>
+      </ol>
+      <p class="links"><a href="https://yandex.ru/support/metrica/ru/reports/visit-params" target="_blank" rel="noopener noreferrer">Параметры визитов ↗</a>
+        <a href="https://yandex.ru/support/metrica/ru/technologies/operating-systems" target="_blank" rel="noopener noreferrer">Отчёт по ОС ↗</a></p>
+    </section>
+
+    <section class="panel" aria-labelledby="params">
+      <h2 id="params">Что передаёт игра</h2>
+      <h3>Режим запуска</h3>
+      <p><b>Браузер</b> — игра открыта на сайте. <b>PWA</b> — игра запущена в отдельном окне веб-приложения. <a href="https://web.dev/learn/pwa/detection" target="_blank" rel="noopener noreferrer">Определение режима ↗</a></p>
+      <p>С 0.0.4 игра распознаёт PWA только по <code>display-mode: standalone</code> или <code>navigator.standalone</code>. Сам по себе <code>fullscreen</code> больше не указывает на PWA.</p>
+      <h3>Метка браузера <span class="pill">Только в PWA</span></h3>
+      <p>При запуске в браузере после согласия игра сохраняет cookie на 30 дней. У всех одно значение <code>1</code> без ID игрока. При следующем запуске в браузере срок обновляется.</p>
+      <dl class="marker">
+        <dt>Есть</dt><dd>PWA прочитала значение <code>1</code>.</dd>
+        <dt>Нет</dt><dd>Прочитать cookie удалось, но метки нет.</dd>
+        <dt>Недоступна</dt><dd>При чтении cookie возникла ошибка.</dd>
+      </dl>
+      <p class="warning">Метка не подтверждает личность игрока. По ней нельзя посчитать установки. Один значок на телефоне может дать много визитов.</p>
+    </section>
+
+    <section class="panel wide" aria-labelledby="numbers">
+      <h2 id="numbers">Один игрок, два визита</h2>
+      <p>Условный пример. Вчера игрок заходил из браузера, сегодня открыл PWA.</p>
+      <div class="examples">
+        <div>
+          <h3>Идентификатор сохранился</h3>
+          <div class="path"><span>Браузер · ID A</span> → <span>PWA · ID A</span></div>
+          <strong>2 визита, 1 посетитель</strong>
+        </div>
+        <div>
+          <h3>У PWA другой идентификатор</h3>
+          <div class="path"><span>Браузер · ID A</span> → <span>PWA · ID B</span></div>
+          <strong>2 визита, 2 посетителя</strong>
+        </div>
+      </div>
+      <p><b>Визит</b> объединяет действия за один сеанс. <b>Посетителя</b> Метрика различает по собственному идентификатору браузера.
+        Один человек может попасть в обе строки. Для количества посетителей за период смотрите общий итог, без сложения строк.</p>
+      <p><b>Клик</b> — отдельное нажатие. За один визит игрок может нажать «Играть» несколько раз. Переход в PWA сам по себе не гарантирует начало нового визита.</p>
+      <p class="links"><a href="https://yandex.ru/support/metrica/ru/general/glossary" target="_blank" rel="noopener noreferrer">Термины Метрики ↗</a>
+        <a href="https://yandex.ru/support/metrica/ru/general/cookie-usage" target="_blank" rel="noopener noreferrer">Cookie и идентификаторы ↗</a></p>
+    </section>
+
+    <section class="panel wide" aria-labelledby="devices">
+      <h2 id="devices">Что останется при переходе с сайта в PWA</h2>
+      <p>Пример для первой установки. Игрок принял условия и прошёл десять уровней на сайте. Затем добавил игру на главный экран. Это ожидаемое поведение, его ещё предстоит проверить на телефонах.</p>
+      <table class="devices" aria-labelledby="devices">
+        <thead><tr><th scope="col">Что сравниваем</th><th scope="col">Android · тот же профиль Chrome</th><th scope="col">iPhone · Safari с iOS 17.2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Уровень и баланс</th><td>Обычно продолжит с 11-го уровня. Монеты, жизни и бустеры общие с сайтом.</td><td>Обычно начнёт с 1-го. В Safari останутся прежний прогресс и баланс. Дальше сохранения независимы.</td></tr>
+          <tr><th scope="row">Согласие</th><td>Повторно не требуется, если игра видит сохранённое согласие с текущими условиями.</td><td>Обычно потребуется снова. Согласие хранится вместе с прогрессом, а данные из <code>localStorage</code> при установке не копируются.</td></tr>
+          <tr><th scope="row">Метка сайта</th><td>Сайт и PWA обычно видят одни и те же cookie, в том числе действующую метку.</td><td>При установке копируются текущие cookie. Если метка уже была, она может сохраниться в PWA. Дальше изменения между копиями не передаются.</td></tr>
+          <tr><th scope="row">Установка и первый запуск</th><td>Если Chrome подтвердил установку, возможна цель <code>pwa_install_android</code>. Первый вход через PWA учитывается отдельно.</td><td>Само добавление значка не учитывается. При первом входе через PWA на iPhone и iPad возможна цель <code>pwa_first_ios</code>.</td></tr>
+          <tr><th scope="row">Посетители в Метрике</th><td>Обычно один, пока идентификатор остаётся общим.</td><td>Один, если идентификатор сохранился. Если он сменился, один человек может отобразиться как два посетителя.</td></tr>
+        </tbody>
+      </table>
+      <p><b>Другие устройства.</b> Веб-версия на компьютере тоже различает браузер и PWA. Отдельных целей установки и первого запуска PWA для настольных ОС нет. При смене устройства общая метка и перенос прогресса не гарантированы.</p>
+      <p>Другой профиль или браузер обычно хранит данные отдельно. После очистки данных сайта метка и прогресс могут исчезнуть, а идентификатор посетителя измениться. На iPhone очистка данных Safari может оставить копию в PWA.</p>
+      <p class="links"><a href="https://web.dev/articles/webapks" target="_blank" rel="noopener noreferrer">Хранилище Chrome ↗</a>
+        <a href="https://webkit.org/blog/14787/webkit-features-in-safari-17-2/" target="_blank" rel="noopener noreferrer">Изменения WebKit ↗</a></p>
+    </section>
+
+    <section class="panel" aria-labelledby="integration">
+      <h2 id="integration">Как игра подключает счётчик</h2>
+      <p>Веб-шаблон Clone Game содержит код подключения. При экспорте Godot добавляет его на страницу Clone Game Web. Плагин для движка не нужен.</p>
+      <p>Перед открытием меню Godot проверяет согласие с текущими условиями. Если оно есть, игра через <code>JavaScriptBridge</code> вызывает <code>pandaMetrika.start()</code>. Только на основном домене браузер загружает скрипт Яндекса. Счётчик запускается один раз за загрузку страницы.</p>
+      <p>На Android установку фиксируем только по сообщению браузера. В iOS и iPadOS учитываем первый запуск PWA в её хранилище. Возврат в уже открытое окно не запускает счётчик повторно. При новой загрузке игры режим определяется заново.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="limits">
+      <h2 id="limits">Ограничения отчётов</h2>
+      <h3>Почему недостаточно Вебвизора</h3>
+      <p>Godot рисует игровое поле и кнопки в <code>canvas</code>. <a href="https://yandex.ru/support/metrica/ru/webvisor/requirements" target="_blank" rel="noopener noreferrer">Вебвизор не записывает его содержимое ↗</a>. По координатам клика нельзя надёжно узнать, какая кнопка была на этом месте.</p>
+      <h3>Быстрые нажатия</h3>
+      <p><a href="https://yandex.ru/support/metrica/ru/general/goal-js-event" target="_blank" rel="noopener noreferrer">Одна и та же цель учитывается не чаще раза в секунду ↗</a>. Быстрые нажатия в магазине разбирайте в «Параметрах событий».</p>
+      <h3>Если в отчёте пусто</h3>
+      <p>Проверьте номер сборки в настройках игры, счётчик и даты отчёта. Для передачи данных нужны согласие и доступ к сети. Блокировщик может помешать загрузке счётчика. В режиме «Браузер» отсутствие параметра «Метка браузера» ожидаемо.</p>
+    </section>
+  </div>
+  <p class="back"><a href="#reports">↑ К выбору отчёта</a></p>
+</main>
+</body>
+</html>

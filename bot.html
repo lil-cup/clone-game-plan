@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как работает бот · Clone Game</title>
+  <link rel="stylesheet" href="shell.css">
+  <style>
+    .guide { max-width: 1160px; font-size: 16px; line-height: 1.55 }
+    .guide h2, .guide h3, .guide p, .guide figure { margin: 0 }
+    .guide h2 { font-size: clamp(22px, 2.7vw, 29px); letter-spacing: -.025em; line-height: 1.2; text-wrap: balance }
+    .guide h3 { font-size: 18px; line-height: 1.28; letter-spacing: -.01em }
+    .guide .page-lead { margin-top: 10px }
+    .guide p { text-wrap: pretty }
+    .guide p + p { margin-top: 10px }
+    .guide section { margin-top: clamp(24px, 4vw, 42px); scroll-margin-top: 16px }
+    .guide section > p { margin-top: 10px; max-width: 78ch; color: var(--muted) }
+    .guide section > .panel, .steps, .verdict { margin-top: 18px }
+    .guide h3 + p { margin-top: 6px }
+    .jump { display: flex; gap: 4px 18px; flex-wrap: wrap; margin-top: 14px; font-size: 15px; font-weight: 600 }
+    .jump a { padding-block: 6px }
+    .guide .demo {
+      margin-top: 18px; display: grid; align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(275px, 1fr);
+      gap: 20px; border-radius: 22px; background: radial-gradient(ellipse at 85% 30%, #484580, transparent 70%), #232643;
+      color: white; padding: clamp(20px, 3vw, 36px);
+    }
+    .eyebrow { font-weight: 660; font-size: 14px; color: #c4c6ff; display: block; margin-bottom: 8px }
+    .demo h2 + p { color: #e4e6f8; margin-top: 12px }
+    .switch { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-block: 18px 14px }
+    .switch button {
+      min-height: 44px; padding: 8px 12px; font-size: 14px; font-weight: 620; border-radius: 10px;
+      background: #ffffff0f; border: 1px solid #ffffff70; color: white;
+    }
+    .switch button:hover { border-color: white }
+    .switch button[aria-pressed=true] { color: #2f2859; background: #f3f1ff; border-color: white }
+    .switch button:focus-visible { outline-color: #bcb4ff }
+    .demo-result { color: #d3d9fc; font-size: 15px; min-height: 4.65em }
+    .demo-result strong { color: white }
+    .demo figure { width: min(100%, 318px); margin-inline: auto }
+    .field { width: min(80%, 242px); margin-inline: auto; padding: 15px 20px; border: 8px solid #7776ac; border-radius: 22px; background: #282950 }
+    .pixels { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px }
+    .pixels i { aspect-ratio: 1; background: #a68eff; border-radius: 16%; box-shadow: inset 0 -3px #20115430, inset 0 2px #ffffff38 }
+    .pixels .blank, [data-scene=reserve] .pixels .blue { visibility: hidden }
+    .pixels .blue { background: #4bc7ff }
+    .pixels .orange { background: #ff9a49 }
+    .pixels .pink { background: #f7a9ce }
+    .reserve-caption { margin: 16px 0 7px; display: flex; justify-content: space-between; font-weight: 550; font-size: 14px; color: #edeaff }
+    .slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px }
+    .slots span { background: #181b396e; border-radius: 12px; border: 1px solid #9597cb; aspect-ratio: 1; display: grid; place-items: center }
+    .slots svg { width: 82%; height: auto; color: #fac1d4 }
+    .slots span:first-child svg { color: #4bc7ff }
+    .slots span:last-child svg { color: #ff9a49 }
+    .slots span:last-child svg, [data-scene=reserve] .slots span:first-child svg { visibility: hidden }
+    [data-scene=column] .slots span:last-child svg { visibility: visible }
+    [data-scene=column] .slots span { border-color: #ff9a8d }
+    [data-scene=reserve] .slots span:first-child { border-color: #67ebbe }
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; list-style: none; padding: 0; counter-reset: step }
+    .steps li { counter-increment: step; padding: clamp(18px, 2vw, 24px) }
+    .steps li::before {
+      content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px;
+      margin-bottom: 14px; color: #4832b1; background: #eeeaff; font-weight: 730;
+    }
+    .steps p, .strategy p, .factor p, .note { color: var(--muted); font-size: 15px }
+    .guide details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px }
+    .guide summary { color: #4d35c1; font-weight: 620; width: fit-content }
+    .guide details p { margin-top: 10px; max-width: 84ch }
+    .guide .strategies { padding-block: 4px }
+    .strategy, .factor { display: grid; gap: 14px; align-items: baseline; padding-block: 17px }
+    .strategy { grid-template-columns: minmax(170px, .7fr) 2fr }
+    .strategy h3, .factor h3 { font-size: 16px }
+    .strategy + .strategy, .factor + .factor { border-top: 1px solid #ebedf4 }
+    .strategy:first-child h3 { color: #087455 }
+    .factor { grid-template-columns: 90px minmax(165px, .8fr) 2.1fr; padding-block: 13px }
+    .weight { font-size: 15px; font-weight: 700; color: #4c35bd; font-variant-numeric: tabular-nums }
+    .weight::after { display: block; content: ""; height: 6px; border-radius: 6px; width: var(--bar); background: #8065e9; margin-top: 4px }
+    .factor:first-child { padding-top: 0 }
+    .blend { margin-top: 8px; padding: 15px; border-radius: 14px; background: #f3f1ff; font-size: 15px; color: #393667 }
+    .verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+    .criteria { margin: 12px 0; font-size: 15px; font-variant-numeric: tabular-nums }
+    .criteria div { padding: 7px 0; display: flex; gap: 8px; align-items: baseline; justify-content: space-between }
+    .criteria div + div { border-top: 1px solid #ebedf4 }
+    .criteria dd { margin: 0; font-weight: 660; text-align: right }
+    .criteria dt::before { content: ""; display: inline-block; vertical-align: 1px; border-radius: 50%; width: 9px; height: 9px; margin-right: 7px; background: var(--tier) }
+    .verdict .panel > p { font-size: 15px; color: var(--muted) }
+    .guide .case { border-color: #dcd8f7 }
+    .case-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px }
+    .case-grid { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 26px; margin-top: 18px }
+    .case-grid figure { background: #f5f6fb; border-radius: 15px; padding: 18px 20px }
+    .case-grid figcaption { font-size: 15px; font-weight: 620; margin-bottom: 12px }
+    .rate { display: grid; grid-template-columns: minmax(115px, 1fr) 1fr 50px; align-items: center; gap: 12px; font-size: 14px; margin-top: 7px }
+    .rate b { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap }
+    .rail { height: 10px; background: #e0e4ef; border-radius: 9px }
+    .rail i { display: block; background: #785ae1; height: 100%; width: var(--bar); border-radius: inherit }
+    .rate:first-of-type i { background: #17966e }
+    .case-grid .key { font-weight: 630; color: #4733a9 }
+    .guide .sources { margin: 32px 0 18px; font-size: 14px; color: var(--muted) }
+    .guide code { overflow-wrap: anywhere; font-size: 13px }
+    .guide footer { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; font-size: 15px; font-weight: 600 }
+    @media (max-width: 860px) {
+      .steps { grid-template-columns: 1fr; gap: 10px }
+      .steps li { display: grid; grid-template-columns: 32px 1fr; gap: 0 14px }
+      .steps li::before { grid-row: span 2 }
+      .case-grid { grid-template-columns: 1fr; gap: 16px }
+      .factor { grid-template-columns: 60px 1fr; gap: 4px 12px }
+      .factor .weight { grid-row: span 2 }
+    }
+    @media (max-width: 700px) {
+      .guide .demo, .verdict, .strategy { grid-template-columns: 1fr }
+      .guide .demo { gap: 10px }
+      .demo figure { max-width: 252px }
+      .field { width: 72%; padding: 10px 12px; border-width: 6px }
+      .demo-result { min-height: 4.6em }
+      .strategy { gap: 3px }
+      .jump { gap: 2px 14px }
+      .rate { gap: 8px }
+      .factor { grid-template-columns: 46px 1fr }
+      .guide .case-grid figure { padding: 15px 12px }
+    }
+    @media (max-width: 410px) {
+      .steps li { gap: 0 10px; padding: 15px }
+      .steps p { grid-column: 1/-1 }
+      .steps li::before { grid-row: 1; margin: 0 }
+      .steps h3 { align-self: center }
+      .switch button { padding: 7px 9px }
+      .rate { grid-template-columns: 1fr auto; gap: 3px }
+      .rate .rail { grid-area: 2 / 1 / 3 / -1; height: 7px }
+      .guide .demo { padding: 17px }
+    }
+    .basics { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px }
+    .basics .panel{padding:18px;border-radius:15px}
+    .basics p,.plain p{font-size:15px;color:#46506b}
+    .basics .panel h3{margin:0 0 8px;font-size:17px}
+    .basics .panel:first-child{background:#f0ecff;border-color:#d6ccff}
+    .plain{background:#fff;margin-top:16px;padding:18px 22px}
+    .plain summary{width:100%;font-size:16px}
+    .plain details:first-child{margin:0;padding:0;border:0}
+    .plain .times{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .plain .times span{padding:9px 13px;border-radius:12px;background:#f2f4fa;line-height:1.55;font-size:14px}
+    .plain .times b{display:block;color:var(--ink)}
+    .plain a{font-weight:600}
+    @media(max-width:850px){.basics{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header id="project-header" data-page="bot"></header>
+  <script src="shell.js"></script>
+  <main class="project-main guide">
+    <h1 class="page-title" id="start">Как работает бот</h1>
+    <p class="page-lead">Бот играет один и тот же уровень разными способами. Сначала он обдумывает ходы, а потом пробует выиграть наугад. Так видно, где выбор панды действительно важен.</p>
+    <nav class="jump" aria-label="На этой странице">
+      <a href="#basics">Что значат оценки</a>
+      <a href="#example77">Почему красный</a>
+      <a href="#selection">Как меняют очередь</a>
+      <a href="#strategies">Как играет бот</a>
+      <a href="#score">Из чего складывается D</a>
+      <a href="#checks">Когда проверять ещё раз</a>
+    </nav>
+    <section id="basics" aria-label="Как понимать оценки">
+      <div class="basics">
+        <div class="panel"><h3>Простые боты смогли выиграть?</h3><p><strong>Сложность прохождения</strong> в плане обозначена буквой I. Один бот нажимает наугад, второй ищет хотя бы одно попадание. Если оба всегда выигрывают, оценка равна 0 из 100. Если всегда проигрывают — 100 из 100.</p></div>
+        <div class="panel"><h3>Какую панду запустить?</h3><p><strong>Сложность выбора панды</strong> в плане обозначена буквой D. Когда подходят сразу несколько панд и запас свободен, выбрать легко. Когда место одно и до нужного цвета ещё надо добраться, ошибиться проще. Оценка растёт, даже если умный бот в итоге побеждает.</p></div>
+        <div class="panel"><h3>Можно ли победить без плана?</h3><p><strong>Спам</strong> — это когда игрок нажимает быстро или просто повторяет одно и то же правило. Например, всегда берёт панду из полного запаса. Проверяем, срабатывает ли это даже при медленной игре.</p></div>
+      </div>
+      <div class="panel plain">
+        <details open><summary>Как получается общая сложность?</summary>
+          <p>В каждой карточке один итоговый балл из 100. Половина зависит от того, как часто простые боты проигрывают, половина — от трудности решений умного бота. Цель считаем таким же способом из плана. Чем выше балл, тем труднее уровень.</p>
+          <p>На <a href="difficulty.html#1">№1</a> хотели, чтобы даже без опыта было легко выиграть. Цель по прохождению — 0,97 из 100. Оба бота выиграли по 8 партий из 8, поэтому оценка равна 0. Это всего на 0,97 балла ниже цели.</p>
+          <p>По выбору панды у этого же уровня своя цель — 4,85 из 100. Умный бот выиграл все три партии. По его ходам получилось 4,19 из 100. Это на 0,66 балла проще, чем задумано, и попадает в допустимые границы от 1,85 до 7,85. Общая сложность — 2,10 при цели 2,91. Обе проверки пройдены.</p>
+          <p>На графике сравнения вверх означает «сложнее цели», вниз — «проще цели». На <a href="difficulty.html#77">№77</a> выбирать панду оказалось на 0,52 балла труднее цели, но в допустимых пределах. Положение столбика само по себе не определяет цвет карточки.</p>
+        </details>
+        <details><summary>Что такое расстановка и разброс?</summary>
+          <p>У одной мозаики может быть четыре варианта очередей. Отличаться могут порядок панд, заряды и связки. Каждый такой вариант называется расстановкой.</p>
+          <p>На <a href="difficulty.html#58">№58</a> при игре через запас бот выиграл 0, 0, 2 и 2 партии из пяти. В двух вариантах получилось 0%, в двух других 40%. Разница между лучшим и худшим результатом — 40 процентных пунктов. Это и есть разброс.</p>
+        </details>
+        <details><summary>Почему карточка может быть жёлтой при хорошем общем балле?</summary>
+          <p>Одно отклонение может скрыть другое. Например, на <a href="difficulty.html#24">№24</a> выбор панды в норме, но простым ботам пройти уровень труднее плана на 19,25 балла. Для прохождения допускаем отклонение до 5 баллов. Поэтому стоит проверить, где новички заполняют запас.</p>
+          <p>Жёлтый также предупреждает о различиях между расстановками и необычных результатах игры наугад. Если обе оценки вне своих границ, умный бот не прошёл все партии или на сложном уровне стабильно побеждает спам, нужна правка. Это красная карточка.</p>
+        </details>
+        <details><summary>Почему иногда вместо балла стоит прочерк?</summary>
+          <p>Для полной оценки умный бот должен пройти каждую расстановку на трёх скоростях. На <a href="difficulty.html#88">№88</a> он выиграл 11 из 12 партий. В четвёртом варианте переполнился запас. Среднее только по победам скрыло бы проблему.</p>
+        </details>
+        <details><summary>Чем лимит отличается от проигрыша?</summary>
+          <p>Если панда вернулась в полный запас или на уровне истекло время, это поражение. Если тест остановили через пять минут, а партия ещё шла, исход неизвестен. Такие попытки считаем отдельно.</p>
+        </details>
+      </div>
+    </section>
+    <section id="example77">
+      <h2>Почему сложный уровень №77 отмечен красным?</h2>
+      <div class="panel plain">
+        <p>На «Талисмане» умный бот выиграл все 12 партий. Он получил <strong>84,65 балла</strong> при цели от 81,13 до 87,13. Случайный игрок и новичок ни разу не победили, поэтому индекс I равен 100.</p>
+        <p>Теперь попробуем простое правило. Как только запас заполняется, запускаем панду из него. Вот сколько раз получилось выиграть в первой расстановке за две серии по пять попыток.</p>
+        <div class="times"><span>Раз в 0,1 секунды<b>0 из 5 и 2 из 5</b></span><span>Раз в 0,3 секунды<b>4 из 5 и 5 из 5</b></span><span>Раз в 0,6 секунды<b>5 из 5 и 5 из 5</b></span></div>
+        <p>Если нажимать медленнее, можно стабильно выигрывать без выбора по цвету. Поэтому проверяем первую очередь, хотя балл в норме. <a href="difficulty.html#77">Разбор №77 →</a></p>
+      </div>
+    </section>
+
+    <section class="demo" data-scene="start" aria-labelledby="demo-heading">
+      <div>
+        <span class="eyebrow">Попробуй два хода</span>
+        <h2 id="demo-heading">В запасе осталось одно место</h2>
+        <p>Лента пуста. У синей панды в запасе три заряда и три открытых блока. В колонке первой стоит оранжевая панда. Её цвет пока закрыт.</p>
+        <div class="switch" role="group" aria-label="Сравнить ходы из одной позиции">
+          <button type="button" aria-pressed="true" data-choice="start">До хода</button>
+          <button type="button" aria-pressed="false" data-choice="reserve">Из запаса</button>
+          <button type="button" aria-pressed="false" data-choice="column">Из колонки</button>
+        </div>
+        <p class="demo-result" aria-live="polite" aria-atomic="true">
+          <span data-answer="start"><strong>Занято 4 из 5.</strong> Выбери, кого запустить. Схема покажет, что останется после одного круга без других запусков.</span>
+          <span data-answer="reserve" hidden><strong>Занято 3 из 5.</strong> Место освободилось сразу при запуске. Синяя панда потратила все три заряда и больше не вернётся в запас.</span>
+          <span data-answer="column" hidden><strong>Занято 5 из 5.</strong> Оранжевая панда вернулась со всеми зарядами. Ещё можно спастись. Переполнение случится, если следующей панде при возврате не хватит места.</span>
+        </p>
+      </div>
+      <figure aria-label="Условная схема поля и пяти мест в запасе">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <symbol id="panda" viewBox="0 0 40 40">
+            <g fill="#191c37"><circle cx="8" cy="10" r="7"/><circle cx="32" cy="10" r="7"/></g>
+            <rect x="3" y="6" width="34" height="30" rx="14" fill="currentColor" stroke="#191c37" stroke-width="2"/>
+            <g fill="#191c37"><ellipse cx="13" cy="21" rx="5" ry="6"/><ellipse cx="27" cy="21" rx="5" ry="6"/><path d="M17 27h6l-3 3Z"/></g>
+            <g fill="white"><circle cx="14" cy="20" r="2"/><circle cx="26" cy="20" r="2"/></g>
+          </symbol>
+        </svg>
+        <div class="field" aria-hidden="true">
+          <div class="pixels">
+            <i class="blank"></i><i></i><i class="blue"></i><i class="blue"></i><i class="blue"></i><i></i><i class="blank"></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i class="pink"></i><i class="orange"></i><i class="orange"></i><i class="orange"></i><i class="pink"></i><i></i>
+            <i></i><i class="pink"></i><i class="pink"></i><i class="pink"></i><i class="pink"></i><i class="pink"></i><i></i>
+            <i class="blank"></i><i></i><i></i><i></i><i></i><i></i><i class="blank"></i>
+          </div>
+        </div>
+        <figcaption class="reserve-caption">Запас <span id="occupied">4 из 5</span></figcaption>
+        <div class="slots" aria-hidden="true">
+          <span><svg viewBox="0 0 40 40"><use href="#panda"/></svg></span>
+          <span><svg viewBox="0 0 40 40"><use href="#panda"/></svg></span>
+          <span><svg viewBox="0 0 40 40"><use href="#panda"/></svg></span>
+          <span><svg viewBox="0 0 40 40"><use href="#panda"/></svg></span>
+          <span><svg viewBox="0 0 40 40"><use href="#panda"/></svg></span>
+        </div>
+      </figure>
+    </section>
+
+    <section id="selection" aria-labelledby="selection-title">
+      <h2 id="selection-title">Как подбирают сложность</h2>
+      <p>Главный способ усложнить уровень — сдвинуть нужный цвет глубже в очередь. Даже на том же рисунке придётся чаще решать, кого выпустить и для кого оставить место.</p>
+      <ol class="steps">
+        <li class="panel">
+          <h3>Задают цель</h3>
+          <p>Номер уровня и его категория задают ориентир сложности. На уроках и передышках нагрузка снижается. Например, после таймера №119 идёт знакомство со стенами на №120.</p>
+        </li>
+        <li class="panel">
+          <h3>Меняют очереди</h3>
+          <p>Генератор делит прохождение на пять частей по числу сбитых блоков. Там, где запас часто заполняется, полезную панду можно поставить ближе. На слишком лёгком участке — отодвинуть.</p>
+        </li>
+        <li class="panel">
+          <h3>Проверяют в игре</h3>
+          <p>Сначала ищут решение, затем запускают игровую сцену без бустеров. С №4 у карты четыре расстановки. Каждую проверяют при разном темпе нажатий. У первых трёх уровней по одной учебной расстановке.</p>
+        </li>
+      </ol>
+      <details>
+        <summary>Что ещё влияет на очередь</summary>
+        <p>Бот смотрит на доступные с четырёх сторон блоки. Подбор учитывает заряды по цветам, скрытых панд, связки и препятствия. Если замок закрывает полезный цвет, проверку можно повторить без замка на том же поле, чтобы оценить его влияние.</p>
+        <p>Расстановки готовят заранее. При повторной попытке игра меняет вариант очереди. Сам бот работает во время проверки карты.</p>
+      </details>
+    </section>
+
+    <section id="strategies" aria-labelledby="strategies-title">
+      <h2 id="strategies-title">Пять способов пройти уровень</h2>
+      <p>Планировщик старается выиграть осознанно. Четыре других режима показывают, как далеко можно зайти без расчёта цветов. Спамом считаем и быстрые нажатия, и спокойную игру без планирования.</p>
+      <div class="panel strategies">
+        <div class="strategy">
+          <h3>Планировщик</h3>
+          <p>Сравнивает доступные цвета, заряды и места в запасе. Учитывает, откроет ли ход полезную панду в следующем ряду. Особенно ценит полную трату зарядов и освобождение места.</p>
+        </div>
+        <div class="strategy">
+          <h3>Спам через запас</h3>
+          <p>Пока занято меньше пяти мест, выбирает любую доступную панду наугад. При полном запасе берёт панду оттуда, если её можно запустить.</p>
+        </div>
+        <div class="strategy">
+          <h3>Адаптивный спам</h3>
+          <p>Уже при четырёх занятых местах предпочитает запас. Старается не повторять пустой круг. Через три секунды без нового запуска из колонки может переключиться на неё.</p>
+        </div>
+        <div class="strategy">
+          <h3>Смешанный спам</h3>
+          <p>Сначала с равными шансами выбирает запас или колонки, затем случайную панду внутри группы. Если доступен только один источник, берёт из него. Именно этот режим сравнивают с целью по спаму.</p>
+        </div>
+        <div class="strategy">
+          <h3>Случайный спам</h3>
+          <p>Выбирает сразу из всех доступных панд. При одной панде в запасе и трёх в колонках шанс взять из запаса равен 25%. У смешанного режима в той же ситуации он равен 50%.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Можно ли пройти уровень без планирования?</summary>
+        <p>Для №24, 58, 75, 77 и 92 дополнительно проверили каждую расстановку в трёх темпах. Часть этих попыток входит в основную серию, поэтому суммировать победы нельзя. Игрок пробует нажать 10 раз, около 3 раз или чуть меньше 2 раз в секунду. Сравниваем случайные нажатия и игру через полный запас с двумя простыми правилами.</p>
+        <p><strong>«Вижу цвет — нажимаю».</strong> Подходит даже цвет в глубине мозаики. Из подходящих панд игрок выбирает случайную.</p>
+        <p><strong>«Беру первую подходящую».</strong> Игрок смотрит, какие цвета доступны с края, и выбирает первую подходящую панду слева направо. Сначала проверяет передний ряд, затем запас.</p>
+        <p>Оба игрока игнорируют заряды и следующие ряды. Если подходящего цвета нет, первый нажимает на любую доступную панду, второй — на первую доступную.</p>
+        <p>На сложных, очень сложных и всех уровнях с таймером повторяемые победы требуют доработки. Для случайного выбора ориентир — хотя бы четыре победы из пяти в двух сериях подряд на одной скорости в одной расстановке. Для выбора первой панды перепроверяем один и тот же маршрут. Лимит времени проверки не считается поражением.</p>
+      </details>
+    </section>
+
+    <section id="score" aria-labelledby="score-title">
+      <h2 id="score-title">Как бот оценивает сложность выбора панды?</h2>
+      <p>Бот делит прохождение на десять частей по числу разбитых блоков. В каждой части смотрит, что мешало сделать хороший ход. Самое важное — сколько свободных мест оставалось и как далеко стояла нужная панда.</p>
+      <p>Проценты ниже показывают вес каждого из семи факторов в оценке. Например, запас влияет на неё в пять раз сильнее, чем скрытые панды.</p>
+      <div class="panel">
+        <div class="factor">
+          <span class="weight" style="--bar:100%">25%</span>
+          <h3>Места в запасе</h3>
+          <p>Чем меньше свободных ячеек остаётся, тем рискованнее запускать новую панду.</p>
+        </div>
+        <div class="factor">
+          <span class="weight" style="--bar:80%">20%</span>
+          <h3>Далеко ли нужная панда</h3>
+          <p>Сколько панд нужно запустить, чтобы добраться до полезного цвета. Если подходящая панда уже в запасе, выбрать проще.</p>
+        </div>
+        <div class="factor">
+          <span class="weight" style="--bar:60%">15%</span>
+          <h3>Закрытые цвета</h3>
+          <p>Сколько цветов видно на мозаике, но пока нельзя достать ни с одной стороны.</p>
+        </div>
+        <div class="factor">
+          <span class="weight" style="--bar:60%">15%</span>
+          <h3>Сколько хороших ходов</h3>
+          <p>Бот сравнивает до трёх ходов вперёд. Если почти все варианты заметно хуже лучшего, принять решение труднее.</p>
+        </div>
+        <div class="factor">
+          <span class="weight" style="--bar:40%">10%</span>
+          <h3>Вынужденные ходы</h3>
+          <p>Как часто на пустой ленте приходится запускать панду, хотя ни у кого нет видимой цели. Серия таких запусков считается один раз.</p>
+        </div>
+        <div class="factor">
+          <span class="weight" style="--bar:40%">10%</span>
+          <h3>Остаток зарядов</h3>
+          <p>Если после первого круга у панды ещё много зарядов, ей понадобится место в запасе и ещё один запуск.</p>
+        </div>
+        <div class="factor">
+          <span class="weight" style="--bar:20%">5%</span>
+          <h3>Скрытые панды</h3>
+          <p>Если цвет следующей панды неизвестен, труднее планировать. Особенно важны ближайшие ряды.</p>
+        </div>
+        <div class="blend"><strong>Итог попытки</strong> складывается из средней нагрузки по отрезкам (60%), средней нагрузки на 20% самых трудных отрезков (30%) и доли времени с четырьмя или пятью занятыми местами (10%).</div>
+        <details>
+          <summary>Как именно вычисляются балл и индекс</summary>
+          <p>Общую сложность выбора панды (D) рассчитывают, когда планировщик прошёл все попытки серии. Исходные баллы усредняют и переводят на шкалу 0–100. При калибровке эталон №31 получил 30 баллов, а №26 — 70. Эти опорные значения зафиксированы.</p>
+          <p>Сложность прохождения (I) проверяют отдельно в упрощённой пошаговой модели без таймера. На каждую расстановку у случайного игрока и новичка по восемь попыток. Победа новичка весит вдвое больше случайной. Вычитаем взвешенную долю побед в процентах из 100. Для прохождения на доске принят рабочий допуск в 5 баллов от цели в каждую сторону.</p>
+          <p>На №120 запланированная передышка снижает цель по выбору панды на 20% с 34,8 до 27,84. Плановая сложность прохождения равна 50 из 100. Оба числа взяты из плана. Фактические оценки получают после проверки ботами.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="checks" aria-labelledby="checks-title">
+      <h2 id="checks-title">Когда уровень проверяют ещё раз</h2>
+      <p><strong>Когда нужна защита от спама</strong></p>
+      <p>На сложных и очень сложных уровнях защита от спама обязательна. Каждый уровень с таймером проверяем как сложный, независимо от метки в расписании. Защита на нём тоже обязательна. На отдельных очень лёгких, лёгких и обычных уровнях без таймера спам иногда может привести к победе. Это исключение для конкретных карт. Лимит симуляции не считаем поражением спамера.</p>
+      <p>У цели D обычно есть допуск в три балла в каждую сторону в пределах категории. Даже при попадании в этот диапазон проверяют победы спамом, разные очереди и незавершённые партии.</p>
+      <div class="verdict">
+        <div class="panel">
+          <h3>Цели смешанного спама</h3>
+          <p>С №20 сравнивают долю побед со своим диапазоном для каждой категории.</p>
+          <dl class="criteria">
+            <div style="--tier:#3980cf"><dt>Обычный</dt><dd>30–40%</dd></div>
+            <div style="--tier:#1c9a70"><dt>Средний</dt><dd>15–25%</dd></div>
+            <div style="--tier:#7654da"><dt>Сложный</dt><dd>5–10%</dd></div>
+            <div style="--tier:#dd4b61"><dt>Очень сложный</dt><dd>0–5%</dd></div>
+            <div style="--tier:#d18b17"><dt>На время · тип T</dt><dd>10–20%</dd></div>
+          </dl>
+          <p>Выход за любую границу требует внимания. Для №101, №119 и №139 действует отдельный план второй сотни. Они идут с таймером, но проверяются как сложные с ориентиром 5–10%. Для остальных проверенных уровней на время ориентир 10–20%.</p>
+        </div>
+        <div class="panel">
+          <h3>Разброс по четырём очередям</h3>
+          <p>У одной стратегии вычитают самую низкую долю побед из самой высокой. Если крайние результаты 50% и 10%, разброс составляет 40 процентных пунктов.</p>
+          <dl class="criteria">
+            <div style="--tier:#7654da"><dt>Смешанный спам</dt><dd>до 20 п.п.</dd></div>
+            <div style="--tier:#65718d"><dt>Остальные виды спама</dt><dd>до 35 п.п.</dd></div>
+          </dl>
+          <p>Это пороги проверки второй сотни. Большой разброс означает, что одна попытка может оказаться заметно легче другой. Тогда смотрят отдельные очереди и повторяют замер.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Лимит симуляции и игровой таймер</h3>
+        <p>Когда заканчивается игровой таймер или вернувшейся панде не хватает места в запасе, бот проигрывает. Если за 300 секунд симуляции партия не завершилась, её отмечают как «лимит». Она входит в общее число попыток и учитывается отдельно от поражений.</p>
+        <details>
+          <summary>Дополнительные пороги при подборе</summary>
+          <p>При сравнении очередей в кампании отмечают разницу D больше 12 баллов между крайними вариантами или отклонение хотя бы одной очереди от цели больше чем на 7 баллов.</p>
+          <p>На очень сложных уровнях отдельно следят, чтобы адаптивный бот выигрывал не чаще чем в 40% случаев. При отборе черновиков второй сотни отмечают и карты, где спам через запас выигрывает в 80% попыток или чаще. Это повод изучить ходы бота.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="example" aria-labelledby="example-title">
+      <div class="panel case">
+        <div class="case-head"><span class="pill">Архив · до усиления защиты от спама</span><h2 id="example-title">Сложный уровень №111</h2></div>
+        <p>Здесь показана прежняя версия уровня №111. После обновления препятствий планировщик выиграл все 12 партий основной серии. Балл <strong>D = 74,29</strong> попал в цель 71,21–77,21.</p>
+        <div class="case-grid">
+          <figure>
+            <figcaption>Победы до усиления защиты</figcaption>
+            <div class="rate">Планировщик<span class="rail"><i style="--bar:100%"></i></span><b>12 / 12</b></div>
+            <div class="rate">Через запас<span class="rail"><i style="--bar:35%"></i></span><b>7 / 20</b></div>
+            <div class="rate">Адаптивный<span class="rail"><i style="--bar:35%"></i></span><b>7 / 20</b></div>
+            <div class="rate">Смешанный<span class="rail"><i style="--bar:20%"></i></span><b>4 / 20</b></div>
+            <div class="rate">Случайный<span class="rail"><i style="--bar:30%"></i></span><b>6 / 20</b></div>
+          </figure>
+          <div>
+            <p class="key">Смешанный спам выиграл в 20% случаев при цели 5–10%.</p>
+            <p>С учётом двух дополнительных серий он выиграл 13 партий из 60. У стратегии через запас разброс между очередями за все три серии достиг 40 пунктов при допустимых 35.</p>
+            <p>Этот замер показал, что даже при попадании в цель D отдельные очереди можно было пройти без подбора цветов.</p>
+          </div>
+        </div>
+        <details>
+          <summary>Как проходил архивный замер №111</summary>
+          <p>На каждой из четырёх очередей планировщик принимал решения с интервалами 21, 27 и 39 кадров. У каждого вида спама было по пять попыток на очередь. Темп проверки — 60 кадров в секунду, стартовая скорость ×1. Лимитов в этой серии не было.</p>
+          <p>Затем добавили четыре темпа планирования и ещё по десять попыток каждого вида спама на очередь. За все три серии D составил 74,07. Размер выборки зависит от проверки. Проценты отражают результаты ботов и не предсказывают победы людей.</p>
+        </details>
+      </div>
+    </section>
+
+    <details class="sources">
+      <summary>Источники в проекте Clone Game</summary>
+      <p>Цели и расписание взяты из <code>docs/generation-3000.csv</code> и уточнённого плана второй сотни <code>docs/generation-101-200-next.csv</code>. Пример №111 зафиксирован в отчёте <code>docs/campaign-13-12-devices.md</code> по этапам 13.12.8 и 13.12.14.</p>
+      <p>Подбор очередей описан в <code>tools/phase_selector.py</code> и <code>tools/chapter_pipeline.gd</code>. Правила пяти стратегий — в <code>tools/measure_scene.gd</code>, <code>tools/measure_strategies.gd</code> и <code>tools/measure_spam.gd</code>.</p>
+      <p>Расчёт D и итоги серий — в <code>tools/difficulty_model.gd</code>, <code>tools/measure_difficulty.gd</code>, <code>tools/report_calibration.py</code> и <code>tools/campaign_batch.py</code>. Пороги сравнения — в <code>tools/chapter_pipeline.py</code>, <code>tools/auto_balance.py</code> и <code>tools/select_pilot.py</code>.</p>
+    </details>
+    <footer><a href="#start">↑ К началу</a><a href="difficulty.html">К оценкам уровней →</a></footer>
+  </main>
+  <script>
+    (() => {
+      const demo = document.querySelector('.demo');
+      const buttons = demo.querySelectorAll('[data-choice]');
+      const answers = demo.querySelectorAll('[data-answer]');
+      const count = {start: 4, reserve: 3, column: 5};
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          const choice = button.dataset.choice;
+          demo.dataset.scene = choice;
+          for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+          for (const item of answers) item.hidden = item.dataset.answer !== choice;
+          document.getElementById('occupied').textContent = count[choice] + ' из 5';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

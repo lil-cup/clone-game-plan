@@ -1,0 +1,226 @@
+.guide { max-width: 1160px; font-size: 16px; line-height: 1.55 }
+.guide :where(h2,h3,p,ol,figure) { margin: 0 }
+.guide h2 { font-size: clamp(22px, 2.7vw, 29px); line-height: 1.2; letter-spacing: -.025em; text-wrap: balance }
+.guide h3 { font-size: 18px; line-height: 1.3; letter-spacing: -.012em }
+.guide p { text-wrap: pretty }
+.guide p + p, .guide h3 + p { margin-top: 7px }
+.guide .page-lead { margin: 10px 0 0 }
+.guide a { font-weight: 600 }
+.guide [hidden] { display: none }
+.guide :where([id]) { scroll-margin-block-start: 16px }
+.guide section { margin-top: clamp(26px, 3.8vw, 42px) }
+.guide section > p { max-width: 80ch; margin-top: 10px; color: var(--muted) }
+.guide summary { font-weight: 620; color: #4d35c1 }
+.guide button, .guide input {
+  min-height: 44px; padding: 8px 13px; font-size: 15px; border-radius: 11px;
+  background: white; border: 1px solid var(--line); font-weight: 600;
+}
+.guide button:hover { border-color: #9c8aec }
+.guide button[aria-pressed=true] { border-color: var(--accent); background: var(--accent); color: white }
+.jumps, .switch, .categories, .examples, .guide footer, .demo-bar, .egg-cues, .variant, .variant div {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+}
+.jumps { gap: 3px 20px; margin-top: 12px; font-size: 15px }
+.jumps a { padding-block: 7px }
+
+.guide .study {
+  display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); align-items: center; gap: clamp(14px, 3vw, 36px);
+  margin-top: 18px; padding: clamp(22px, 3vw, 36px); border-radius: 22px;
+  color: #fff; background: radial-gradient(ellipse at 87% 35%, #504d88, transparent 70%), #232643;
+}
+.overline { display: block; color: #ceceff; font-weight: 650; font-size: 14px; margin-bottom: 8px }
+.study h2 + p { color: #e4e6f8; margin-top: 12px }
+.switch { margin-block: 18px }
+.switch button { border-color: #ffffff70; background: #ffffff0f; color: white }
+.switch button[aria-pressed=true] { color: #302654; background: #f3f1ff; border-color: white }
+.switch button:hover { border-color: white }
+.study :focus-visible { outline-color: #cec8ff }
+.study figure { width: min(100%, 358px); margin-inline: auto }
+.study svg { display: block; width: 100%; height: auto }
+.study .lit { stroke: #ffffff9e; stroke-width: .075 }
+.study .shade { opacity: .43 }
+.study figcaption { max-width: 38ch; margin: 12px auto 0; color: #e6e5ff; font-size: 14px; text-align: center }
+.outcome { min-height: 6.5em }
+.outcome strong { font-size: 18px }
+.outcome p { font-size: 15px; color: #d3d9fc; margin-top: 5px }
+.study a { display: inline-block; margin-top: 10px; color: #fff; font-size: 15px }
+
+.steps, .compare { display: grid; gap: 14px; margin-top: 18px }
+.steps { list-style: none; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); counter-reset: step }
+.steps li { padding: clamp(18px, 2vw, 24px); counter-increment: step }
+.steps li::before {
+  content: counter(step); display: grid; place-items: center; margin-bottom: 14px;
+  width: 32px; height: 32px; border-radius: 10px; color: #4832b1; background: #eeeaff; font-weight: 730;
+}
+.panel p, .rule p { color: var(--muted); font-size: 15px }
+.note { padding-block: 15px; margin-top: 14px }
+.note p, .sources p { margin-top: 12px; max-width: 90ch }
+.compare { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.compare .pill { margin-bottom: 13px }
+.live { color: #076546; background: #dcf6ec }
+.checks { margin-top: 18px; padding-block: 6px 20px }
+.checks > div { display: grid; grid-template-columns: minmax(0, .37fr) 1fr; gap: 18px; padding-block: 18px }
+.checks > div + div { border-top: 1px solid var(--line) }
+.checks h3 { font-size: 17px }
+.checks > div p { margin: 0 }
+.case, #selection { padding: 17px 20px; background: #f1eeff; border-radius: 14px; color: #352b70 }
+.case p { color: #49456b }
+.case a { display: inline-block; margin-top: 10px; font-size: 15px }
+
+.tools { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-top: 18px }
+.tools input { width: 100%; font-size: 16px; font-weight: 400 }
+.examples { margin-block: 8px 12px; color: var(--muted); font-size: 14px }
+.examples button { min-height: 38px; font-size: 14px; padding: 6px; background: transparent; color: #4936b8; border-color: transparent }
+#amount { margin-left: auto; font-variant-numeric: tabular-nums }
+#selection { margin-bottom: 12px; font-size: 15px }
+#selection p { margin-top: 7px }
+.variant { justify-content: space-between; max-width: 28em; margin-top: 7px }
+.variant a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: white; text-decoration: none }
+.variant a:hover { outline: 1px solid var(--accent) }
+#library { display: grid; gap: 9px }
+.rule { min-width: 0; border-radius: 16px; border: 1px solid var(--line); background: #fff }
+.rule[open] { border-color: #bcb1f0 }
+.rule summary {
+  display: grid; grid-template-columns: 63px minmax(0, 1fr) auto 22px; align-items: center; gap: 16px;
+  color: var(--ink); padding: 16px 21px; border-radius: inherit; list-style: none;
+}
+.rule summary::-webkit-details-marker { display: none }
+.rule summary:hover { background: #faf9ff }
+.index { padding: 7px 4px; background: #efebff; border-radius: 11px; font-size: 14px; text-align: center; color: #4c35bd }
+.description strong { display: block; font-size: 18px; line-height: 1.3; letter-spacing: -.01em }
+.description span { display: block; font-size: 15px; font-weight: 400; line-height: 1.45; color: var(--muted); margin-top: 3px }
+.kind { font-size: 14px; color: var(--muted) }
+.rule summary svg { color: #6554ab; width: 22px; height: 22px }
+.rule[open] summary svg { transform: rotate(180deg) }
+.rule-body {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 32px);
+  margin-inline: 21px; padding-block: 20px; border-top: 1px solid #e8ebf3;
+}
+.copy h3 { font-size: 16px }
+.copy p + h3 { margin-top: 15px }
+.copy h3 + p { margin-top: 4px }
+.copy .test { margin-top: 14px; padding: 13px 15px; border-radius: 12px; background: #f4f6fb; color: #444e68 }
+.examples-media { font-size: 14px }
+.demo video { display: block; width: 100%; aspect-ratio: 720/406; background: #272944; border-radius: 12px; cursor: pointer }
+.demo-bar { justify-content: space-between; color: var(--muted); margin-top: 10px }
+.demo-bar button, .egg-cues button { font-size: 14px; color: #5138b2; background: #f6f4ff; border-color: #e3deff }
+.egg-cues { margin-top: 10px }
+.egg-cues a { flex-basis: 100% }
+.to-catalog { display: inline-block; margin-top: 12px; padding-block: 7px; font-size: 15px }
+
+.sources { margin-block: 24px 18px; font-size: 14px; color: var(--muted) }
+.sources summary { padding-block: 10px }
+.sources code { font-size: 13px; overflow-wrap: anywhere }
+.guide footer { gap: 12px 20px; justify-content: space-between; font-size: 15px }
+@media (max-width: 900px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .study .switch button { padding-inline: 9px; font-size: 14px }
+  .tools { grid-template-columns: minmax(0, 1fr) auto; gap: 9px }
+  .categories { grid-column: 1 / -1 }
+}
+@media (max-width: 740px) {
+  .guide .study, .compare, .checks > div, .rule-body { grid-template-columns: minmax(0, 1fr) }
+  .guide .study { padding: 20px 17px; gap: 15px }
+  .study figure { max-width: 290px }
+  .outcome { min-height: 0 }
+  .checks > div { gap: 7px }
+  .examples-media { width: min(100%, 430px); margin-inline: auto }
+  .rule-body { margin-inline: 15px; padding-block: 15px }
+  .rule summary { grid-template-columns: 55px minmax(0, 1fr) 20px; padding: 14px; gap: 11px }
+  .kind { display: none }
+  .index { font-size: 13px }
+  .description strong { font-size: 17px }
+  .description span { font-size: 14px }
+  .jumps { gap: 2px 15px }
+  .steps, .compare { gap: 10px }
+}
+@media (max-width: 550px) {
+  .steps { grid-template-columns: minmax(0, 1fr) }
+  .steps li::before { float: left; margin: -4px 10px 0 0 }
+  .steps p { clear: both; padding-top: 7px }
+  .categories, .switch { display: grid; grid-auto-flow: column; gap: 4px }
+  .categories button, .study .switch button, #reset { padding-inline: 6px; font-size: 14px }
+  .examples { gap: 2px }
+  .examples > span:first-child { flex-basis: 100% }
+  .rule summary { gap: 9px; align-items: start; padding: 14px 12px }
+  .rule .index { padding-block: 4px }
+  .case, #selection { padding: 13px }
+}
+@media (max-width: 390px) {
+  .study .switch button, .categories button { font-size: 13px; padding-inline: 3px }
+  .examples button { font-size: 13px; padding-inline: 4px }
+  #amount { font-size: 13px }
+  .rule summary { grid-template-columns: 50px minmax(0, 1fr) 18px; gap: 7px }
+  .rule summary svg { width: 18px }
+}
+
+/* Сочетания по номеру уровня */
+.picker { margin-top: 18px; border-color: #d7d1f6; box-shadow: 0 6px 26px #4732ae08 }
+.pick-controls { display: grid; grid-template-columns: auto minmax(100px, 1fr) minmax(220px, .75fr); align-items: center; gap: 20px }
+.picker select {
+  min-height: 44px; min-width: 0; max-width: 100%; padding: 8px 10px; font-size: 15px;
+  border: 1px solid #d5daea; border-radius: 11px; background: white; text-overflow: ellipsis;
+}
+.number-control, .range-control, .shortcuts, .pick-actual-head, .paired, #learned-list { display: flex; align-items: center; gap: 7px }
+.number-control label { font-weight: 680; margin-right: 5px }
+.number-control button { width: 44px; padding: 0; font-size: 22px; color: var(--accent); background: #f5f3ff }
+.number-control button:disabled { opacity: .48; cursor: default }
+#pick-number { width: 70px; padding: 6px; font-size: 18px; text-align: center; font-variant-numeric: tabular-nums; appearance: textfield }
+#pick-number::-webkit-inner-spin-button, #pick-number::-webkit-outer-spin-button { appearance: none }
+.range-control { color: var(--muted); font-size: 13px; font-weight: 600 }
+#pick-range { flex: 1; width: 100%; min-width: 0; padding: 0; margin: 0; accent-color: var(--accent); cursor: pointer; border: 0 }
+.shortcuts { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); margin-top: 12px; align-items: stretch }
+.shortcuts small { display: block; font-size: 12px; font-weight: 500; margin-bottom: 4px }
+.shortcuts button:not([aria-pressed=true]):hover { border-color: #9c8aec }
+@media (max-width: 1030px) { .shortcuts { grid-template-columns: repeat(3,minmax(0,1fr)) } }
+.shortcuts button { line-height: 1.3; min-height: 58px; padding: 9px 5px; font-size: 14px; color: #5038b6; background: #f7f6ff; border-color: transparent }
+#pick-role { margin: 18px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; line-height: 1.3; letter-spacing: -.02em }
+.duet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+.duet article { min-width: 0; padding: clamp(15px, 2.1vw, 22px); border-radius: 15px }
+.duet h3 { margin-top: 14px }
+.proposal { background: #f6f4ff }
+#pick-later { margin-top: 12px; font-size: 14px; color: #4936ac; border-color: #d7cef7 }
+.proposal .pill { background: #e7e2ff }
+.proposal a { color: #5138b2 }
+.picker .proposal p { color: #49436a }
+#pick-pair { display: block; width: 100%; margin-top: 14px; font-weight: 620; color: #4936ac; border-color: #d7cef7 }
+#pick-pair[hidden] { display: none }
+#pick-example .kind-line { margin-top: 12px; font-size: 14px; color: #573dbc; font-weight: 680 }
+#pick-example .paired { flex-wrap: wrap; margin-top: 10px; font-size: 14px }
+.actual { background: #f2f9f8 }
+.actual a { color: #096f5f }
+.pick-actual-head { margin-top: 10px; justify-content: space-between; flex-wrap: wrap }
+.pick-actual-head h3 { margin-top: 0 }
+#pick-facts { font-size: 15px }
+#pick-facts dl { margin: 9px 0 }
+#pick-facts dl div { display: grid; grid-template-columns: minmax(68px, .35fr) minmax(0, 1fr); align-items: baseline; gap: 10px; padding: 8px 0; border-top: 1px solid #d9eae5 }
+#pick-facts dt { font-weight: 620; color: #3e5a56; font-size: 14px }
+#pick-facts dd { margin: 0; line-height: 1.8 }
+#pick-facts > a { display: inline-block; margin-top: 12px }
+.learned { margin-top: 13px; font-size: 15px }
+.learned summary { padding: 9px 0 }
+#learned-list { flex-wrap: wrap; margin-top: 4px; font-size: 14px; color: var(--muted) }
+#learned-list a { padding: 7px 10px; background: #f3f5fa; color: #46506b; text-decoration: none; border-radius: 10px }
+#learned-list a:hover { background: #eeebff; color: #4936b8 }
+.pair-notes .panel { padding: 0; border: 0 }
+.pair-notes .compare { gap: 20px }
+@media (max-width: 880px) {
+  .pick-controls { grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px }
+  .range-control { grid-column: 1 / -1; grid-row: 2 }
+  .shortcuts { margin-top: 0 }
+}
+@media (max-width: 740px) {
+  .duet { grid-template-columns: minmax(0,1fr) }
+  .picker select { font-size: 16px }
+  .shortcuts { gap: 4px }
+  .shortcuts button { padding-inline: 8px }
+}
+@media (max-width: 590px) {
+  .pick-controls { grid-template-columns: minmax(0,1fr) }
+  .number-control label { flex: 1 }
+  .shortcuts { margin-top: 10px; grid-template-columns: repeat(2, minmax(0,1fr)) }
+  .shortcuts button { font-size: 13px; padding-inline: 4px }
+  .picker { padding: 14px }
+  .duet article { padding: 14px }
+  #pick-facts dl div { grid-template-columns: 67px minmax(0,1fr); gap: 6px }
+}

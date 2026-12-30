@@ -1,0 +1,88 @@
+:root {
+  --ink: #20273d;
+  --muted: #59647a;
+  --accent: #6245df;
+  --line: #dfe4ed;
+  --paper: #fff;
+  --bg: #f5f7fb;
+  --gutter: clamp(16px, 3.4vw, 48px);
+  --page-width: 1440px;
+}
+*, *::before, *::after { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button, input, select, textarea { font: inherit; color: inherit }
+button, select, summary { cursor: pointer }
+a { color: var(--accent); text-underline-offset: .2em }
+:focus-visible { outline: 3px solid #8b78ee; outline-offset: 3px }
+.project-wrap, .project-main { max-width: var(--page-width); margin-inline: auto; padding-inline: var(--gutter) }
+.project-main { padding-block: clamp(20px, 3vw, 34px) 48px }
+#project-header { display: block; background: var(--paper); border-bottom: 1px solid var(--line) }
+.project-wrap { padding-block: 20px 14px }
+.project-top, .project-brand, #project-actions, .project-nav, .project-nav a { display: flex; align-items: center }
+.project-top { flex-wrap: wrap; justify-content: space-between; gap: 14px }
+.project-brand { gap: 12px; color: var(--ink); font-size: clamp(18px, 2.4vw, 22px); font-weight: 760; letter-spacing: -.03em; text-decoration: none }
+.project-brand svg { flex: none; width: 42px; height: 42px; padding: 5px; background: #e4dfff; border-radius: 12px }
+.project-caption { color: var(--muted); font-weight: 500 }
+#project-actions { gap: 8px; flex-wrap: wrap }
+#project-actions:empty { display: none }
+.project-nav { gap: 6px; margin-top: 16px; flex-wrap: wrap }
+.project-nav a {
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  gap: 8px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #46506b;
+  text-decoration: none;
+  transition: background .15s, color .15s;
+}
+.project-nav svg { width: 20px; height: 20px; flex: none }
+.project-nav a:hover { background: #f1effe; color: #4936b8 }
+.project-nav a[aria-current] { background: var(--accent); color: white; box-shadow: 0 3px 8px #4f37b526 }
+@media (min-width: 1380px) {
+  .project-nav { gap: 3px; justify-content: space-between; flex-wrap: nowrap }
+  .project-nav a { padding-inline: clamp(2px, calc(4vw - 49px), 10px); gap: 5px; font-size: 14px; text-align: center }
+  .project-nav svg { width: 18px; height: 18px }
+}
+@media (min-width: 711px) and (max-width: 1379px) {
+  .project-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .project-nav a { padding-inline: 5px; height: 100%; background: var(--bg); text-align: center; line-height: 1.25 }
+}
+@media (min-width: 711px) and (max-width: 929px) {
+  .project-nav a:last-child { grid-column: 1 / -1 }
+}
+@media (min-width: 930px) and (max-width: 1379px) {
+  .project-nav { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+}
+.page-title { margin: 0; font-size: clamp(26px, 3vw, 36px); line-height: 1.18; letter-spacing: -.035em }
+.page-lead { margin: 10px 0 24px; max-width: 74ch; font-size: clamp(16px, 1.5vw, 18px); color: var(--muted) }
+.panel { padding: clamp(16px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: var(--paper) }
+.pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 650; color: #4932b5; background: #eeeaff }
+@media (max-width: 710px) {
+  .project-wrap { padding-block: 14px 12px }
+  .project-brand { gap: 9px }
+  .project-brand svg { width: 36px; height: 36px; border-radius: 10px }
+  .project-nav { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 6px; margin-top: 12px }
+  .project-nav a { height: 100%; padding: 7px 4px; gap: 6px; background: var(--bg); font-size: clamp(13px, 3.6vw, 15px); line-height: 1.25; text-align: center }
+  .project-nav svg { width: 17px; height: 17px }
+  .project-nav a:last-child:nth-child(odd) { grid-column: 1 / -1 }
+  #project-actions > button { min-height: 44px }
+}
+@media (max-width: 440px) {
+  #project-actions, #project-actions > button { width: 100% }
+}
+@media (max-width: 340px) {
+  .project-nav a { gap: 4px; font-size: 12.5px }
+  .project-brand { font-size: 17px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-nav a { transition: none }
+}

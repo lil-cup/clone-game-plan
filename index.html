@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clone Game · Доска</title>
+  <link rel="stylesheet" href="shell.css">
+  <style>
+    body { --page-width: 1800px }
+    button, select, input, textarea {
+      padding: 10px 14px; border: 1px solid var(--line); border-radius: 11px;
+      background: var(--paper); min-width: 0; line-height: 1.4;
+    }
+    button { font-weight: 580; transition: border-color .15s, box-shadow .15s }
+    button:hover { border-color: var(--accent); box-shadow: 0 3px 12px #474b7020 }
+    .primary { color: white; background: var(--accent); border-color: transparent }
+    .project-main { padding-top: 22px }
+    .row, .tools, .head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+    .row { justify-content: space-between }
+    .banner {
+      border-radius: 20px; color: white; padding: 20px 26px; background: #262a49;
+      background-image: radial-gradient(ellipse at 100% 0%, #4f4589, transparent 70%);
+    }
+    .number { font-size: clamp(24px, 2.8vw, 30px); line-height: 1.25; font-weight: 720; letter-spacing: -.03em }
+    small, .info { font-size: 13px; color: var(--muted) }
+    .banner small { color: #d3daf5 }
+    .game-link { display:inline-block; padding:6px 0; color:#d5e8ff; font-size:14px; font-weight:600; text-underline-offset:3px }
+    .game-link:hover,.game-link:focus-visible { color:white; outline-color:white }
+    #active { max-width: min(680px, 100%); text-wrap: pretty; overflow-wrap: anywhere }
+    #track {display:flex;gap:3px;overflow:hidden;border-radius:5px;margin:17px 0 9px}
+    #track a{height:11px;min-width:1px}
+    #track a:focus-visible{outline:2px solid white;outline-offset:-2px}
+    #balance-links{display:flex;flex-wrap:wrap;gap:7px 18px}
+    #balance-links a{color:white;font-size:13px;font-weight:550;text-decoration:none}
+    #balance-links a:hover{text-decoration:underline}
+    #balance-links a:before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--badge);margin-right:6px}
+    .tools { margin: 22px 0 16px }
+    .tools h1 { font-size: 26px; margin-right: auto }
+    .tools input { width: 225px }
+    .grid {
+      display: grid; grid-template-columns: repeat(5, minmax(226px, 1fr)); gap: 14px;
+      overflow: auto; align-items: start; padding-bottom: 14px;
+    }
+    .column { padding: 9px; border-radius: 17px; background: #e9edf4; min-height: 300px; border: 2px solid transparent }
+    .column.over { border-color: var(--c) }
+    .head { gap: 7px; padding: 1px 3px 8px; font-weight: 650 }
+    .dot { background: var(--c); height: 10px; width: 10px; border-radius: 50% }
+    .head small { margin-right: auto; font-variant-numeric: tabular-nums }
+    .plus { padding: 0 6px; min-width: 30px; min-height: 30px; font-size: 20px; background: none; border: none; color: var(--muted) }
+    .card {
+      text-align: left; display: block; width: 100%; margin-bottom: 9px; border: none; padding: 15px;
+      border-radius: 13px; box-shadow: 0 2px 3px #3238550a; font-weight: 400; overflow-wrap: anywhere;
+    }
+    .card:hover { box-shadow: 0 4px 12px #26345720 }
+    .card:focus-visible { outline-offset: -3px }
+    .card span { font-size: 12px; font-weight: 650; display: inline-block; background: var(--t); color: var(--ink); border-radius: 6px; padding: 3px 7px }
+    .card strong { display: block; margin-top: 10px; font-size: 16px; line-height: 1.25; color: #20273d }
+    .card p {
+      font-size: 13px; color: var(--muted); margin: 7px 0 0; white-space: pre-wrap;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .list { max-height: calc(100vh - 535px); min-height: 248px; overflow: auto; padding: 2px }
+    .empty { color: var(--muted); text-align: center; padding: 25px 0; border: 1px dashed #bfc7d6; border-radius: 10px; font-size: 14px }
+    .column[data-status=work] { background: #e8e4fd }
+    .column[data-status=done] { background: #e4f1ed }
+    dialog { border: none; border-radius: 20px; padding: clamp(16px, 4vw, 26px); width: min(495px, 94vw); color: var(--ink) }
+    dialog::backdrop { background: #18203766 }
+    label { display: block; font-weight: 600; margin: 16px 0 }
+    label > * { display: block; width: 100%; margin-top: 7px; font-weight: 400 }
+    textarea { resize: vertical; min-height: 120px }
+    h2 { margin: 0 }
+    .red { color: #ad3640 }
+    footer { margin-top: 8px; line-height: 1.6 }
+    #notice { color: #a5363a }
+    .swipe { display: none }
+    @media (max-width: 1275px) {
+      .swipe { display: block; margin-bottom: 8px }
+      .grid { scroll-snap-type: x proximity }
+      .column { scroll-snap-align: start }
+    }
+    @media (max-width: 740px) {
+      .list { max-height: 58vh }
+      .tools h1 { width: 100%; font-size: 23px }
+      .tools { gap: 8px }
+      .tools input, .tools select { flex: 1 1 0; width: 0; padding: 9px }
+      input, select, textarea { font-size: 16px }
+      .banner { padding: 16px }
+      .banner small { font-size: 12px }
+      .banner .row:last-child { gap: 8px }
+      .banner .row:last-child small { flex: 1 }
+      .banner .row:last-child small:last-child { text-align: right }
+      #balance-links{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+      .grid { grid-template-columns: repeat(5, min(79vw, 335px)); gap: 10px }
+      .head { padding: 0 2px 4px }
+      .plus { min-width: 42px; min-height: 42px }
+    }
+    @media (max-width: 380px) {
+      .tools input, .tools select { flex-basis: 100% }
+      .row button { padding: 9px }
+    }
+  </style>
+</head>
+<body>
+  <template data-project-actions>
+    <button class="primary" id="create">＋ Карточка</button>
+  </template>
+  <header id="project-header" data-page="index"></header>
+  <script src="shell.js"></script>
+  <main class="project-main">
+    <section class="banner" aria-label="Прогресс кампании">
+      <div class="row">
+        <div><small>Кампания · общая сложность</small><div class="number" id="count"></div><small id="sample"></small></div>
+        <div><div id="active"></div><a class="game-link" href="https://pandaball.space/" target="_blank" rel="noopener noreferrer">Открыть игру на pandaball.space ↗</a></div>
+      </div>
+      <div id="track" aria-label="Состояние уровней"></div>
+      <div class="row"><nav id="balance-links" aria-label="Разбор кампании"></nav><small id="stage-count"></small></div>
+    </section>
+    <div class="tools">
+      <h1 class="page-title">Доска проекта</h1>
+      <input type="search" id="search" placeholder="Поиск по доске" aria-label="Поиск">
+      <select id="filter" aria-label="Тип карточек">
+        <option value="">Все карточки</option><option value="plan">Этапы и задачи</option><option value="mine">Мои карточки</option>
+      </select>
+    </div>
+    <div id="notice" role="alert"></div>
+    <div class="info swipe">Листай колонки вбок. Статус можно изменить внутри карточки.</div>
+    <div id="grid" class="grid"></div>
+    <footer class="info">Открой карточку, чтобы изменить её, или перетащи в другую колонку. Личные записи сохраняются в этом браузере. Этапы обновляются при возврате на вкладку. Публикация отмечается отдельно.</footer>
+  </main>
+  <dialog id="modal" aria-labelledby="editor">
+    <form id="form">
+      <div class="row"><h2 id="editor"></h2><button type="button" id="close" aria-label="Закрыть">×</button></div>
+      <label>Название<input id="name" required maxlength="160" placeholder="Коротко о задаче"></label>
+      <label>Статус<select id="status"></select></label>
+      <label>Описание<textarea id="body" placeholder="Подробности и идеи"></textarea></label>
+      <label>Личная заметка<textarea id="note" style="min-height:62px" rows="2"></textarea></label>
+      <div class="row"><button id="remove" type="button" class="red"></button><button class="primary">Сохранить</button></div>
+    </form>
+  </dialog>
+  <script src="stages.js?v=release002"></script>
+  <script src="difficulty-data.js?v=levels140"></script><script src="balance.js"></script><script src="board.js?v=release002"></script>
+</body>
+</html>

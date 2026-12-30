@@ -1,0 +1,33 @@
+.tools,.pills,.kind,.play,.slab{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tools{justify-content:space-between;margin-bottom:26px;gap:14px}
+.tools input,.pills button,.play{border:1px solid var(--line);border-radius:12px;padding:10px 15px;background:white;font-weight:600;min-height:44px}
+.tools input{font-size:15px;min-width:0;width:min(325px,100%);font-weight:400}
+.pills button[aria-pressed=true],.play{background:var(--accent);border-color:transparent;color:white}
+.pills button:hover,.play:hover{box-shadow:0 0 0 3px #7552ee21}
+h2{font-size:21px;letter-spacing:-.02em;margin:28px 0 12px}
+h2 small,.kind{font-weight:600;font-size:13px;color:var(--muted)}
+h2 small{margin-left:7px}.kind{justify-content:space-between;line-height:1.3}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:16px}
+.tracks{grid-template-columns:repeat(3,minmax(0,1fr))}
+article{min-width:0;padding:19px;border:1px solid var(--line);background:white;display:flex;flex-direction:column;gap:10px;border-radius:20px;box-shadow:0 3px 8px #1f285204}
+article h3{margin:0;font-size:19px;line-height:1.24}
+article p,footer,#empty{color:var(--muted);margin:0;line-height:1.5}
+.kind span:first-child{color:#5943bf;background:#efeaff;border-radius:20px;padding:5px 10px}
+.tracks article{background:linear-gradient(133deg,#44347b,#7055cd);color:white;border-color:transparent}
+.tracks article:nth-child(2){background:linear-gradient(133deg,#126072,#317b8a)}
+.tracks article:nth-child(3){background:linear-gradient(133deg,#75336f,#b75472)}
+.tracks .kind,.tracks p{color:#fff}.tracks audio{margin-top:auto;width:100%;height:44px}
+.tracks .kind span:first-child{color:white;background:#ffffff25}
+.slab{margin-top:auto;padding-top:5px;gap:13px;flex-wrap:nowrap}
+.play{justify-content:center;flex-shrink:0;font-size:14px;min-width:128px}
+.play svg{width:16px;height:16px;fill:currentColor}
+.play[aria-pressed=true]{background:#255f49}
+.wave{display:flex;align-items:center;gap:2px;flex:1;height:36px;min-width:0}
+.wave i{background:#b4a9ea;flex:1;min-height:4px;border-radius:4px}
+.play[aria-pressed=true]+.wave i{background:#4cb68b}
+video{background:#282942;display:block;width:100%;border-radius:13px;aspect-ratio:16/9;object-fit:contain}
+.link{color:var(--accent);text-decoration:none;font-weight:630;margin-top:auto}
+footer{padding:32px 0;font-size:13px;text-align:center}
+@media(max-width:940px){.tracks{grid-template-columns:1fr}.tools input{width:100%}}
+@media(max-width:500px){.pills button{padding:7px 10px;font-size:14px}.tools{margin-bottom:12px}.shelf{gap:12px}article{padding:15px}}
+

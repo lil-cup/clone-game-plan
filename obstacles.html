@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clone Game · Препятствия</title>
+<link rel="stylesheet" href="shell.css"><link rel="stylesheet" href="catalog.css?v=bamboo1">
+<style>
+  .obstacles .meta a.tag.link { display:inline-flex; align-items:center; min-height:42px; padding-inline:13px; font-size:14px }
+  .obstacles .dialog-inner p + .meta { margin-block:12px }
+</style></head>
+<body class="obstacles">
+<header id="project-header" data-page="obstacles"></header><script src="shell.js"></script>
+<main class="project-main">
+<div class="intro"><h1 class="page-title">Препятствия</h1><span id="amount" role="status"></span></div>
+<p class="page-lead">Посмотри, как действует каждое усложнение. Выбери номер уровня, чтобы открыть его мозаику.</p>
+<div class="filters"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="19" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="find" type="search" aria-label="Поиск" placeholder="Название или номер уровня"></label>
+<select id="tier" aria-label="Сложность"><option value="">Все сложности</option></select><select id="group" aria-label="Категория"><option value="">Все категории</option><option>Поле</option><option>Очередь</option><option>Время</option></select><button id="reset" type="button">Сбросить</button></div>
+<div class="cards" id="cards"></div><div id="pager"></div>
+<footer>Локальная копия кампании · 200 уровней · 791 расстановка</footer>
+</main>
+<dialog id="detail" aria-labelledby="modal-heading"><div class="dialog-inner"><button type="button" class="close" aria-label="Закрыть">×</button><div id="content"></div></div></dialog>
+<script src="campaign.js?v=levels140"></script><script src="demonstrations.js?v=shop1"></script><script src="catalog.js?v=levels140"></script></body></html>

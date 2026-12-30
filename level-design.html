@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Как строится уровень · Clone Game</title>
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="level-design.css?v=mix1">
+</head>
+<body>
+  <header id="project-header" data-page="level-design"></header>
+  <script src="shell.js"></script>
+  <main class="project-main guide">
+    <h1 class="page-title" id="start">Как строится уровень</h1>
+    <p class="page-lead">Рисунок определяет, куда можно выстрелить. Препятствия меняют доступ к цветам. От очереди панд зависит, получится ли воспользоваться открывшимся проходом.</p>
+    <nav class="jumps" aria-label="На этой странице">
+      <a href="#first-move">Первый ход</a>
+      <a href="#combinations">Сочетания по номеру</a>
+      <a href="#process">Этапы сборки</a>
+      <a href="#rules">Правила усложнений</a>
+      <a href="#checks">Проверка</a>
+    </nav>
+
+    <section class="study" aria-labelledby="study-title">
+      <div>
+        <span class="overline">Уровень №120 · Урок о стенах</span>
+        <h2 id="study-title">Какие блоки открыты с края?</h2>
+        <p>На каждой открытой линии панда видит первый блок и стреляет только в свой цвет. Меняй стены и следи за фиолетовыми блоками у башен.</p>
+        <div class="switch" role="group" aria-label="Стены на рисунке">
+          <button type="button" data-walls="0" aria-pressed="false">Без стен</button>
+          <button type="button" data-walls="1" aria-pressed="false">Одна стена</button>
+          <button type="button" data-walls="2" aria-pressed="true">Две стены</button>
+        </div>
+        <div class="outcome" aria-live="polite" aria-atomic="true">
+          <strong id="contact-count"></strong>
+          <p id="contact-note"></p>
+        </div>
+        <a href="levels.html#120">Посмотреть четыре очереди №120 →</a>
+      </div>
+      <figure>
+        <svg id="castle" viewBox="-4 -1 40 34" role="img" aria-labelledby="drawing-title"></svg>
+        <figcaption>Ярко показаны доступные с края блоки до первого выстрела. Каждый посчитан один раз.</figcaption>
+      </figure>
+    </section>
+
+    <section id="first-move" aria-labelledby="first-title">
+      <h2 id="first-title">Как препятствие меняет первый ход?</h2>
+      <p><strong>При переделке уровня заново подбери препятствия и очереди под конкретный рисунок.</strong> Сначала выбери важную деталь и цвет, к которому игроку нужно открыть путь. Сохрани задачу урока, передышку и таймер, если они предусмотрены.</p>
+      <div class="compare">
+        <article class="panel">
+          <span class="pill">Ворота</span>
+          <h3>Какой проход откроет планка?</h3>
+          <p>Чаще используй <a href="#rule-gates">ворота</a> там, где они меняют выбор панды. Подбери сторону, длину и крепление так, чтобы свободный конец закрывал полезную линию.</p>
+          <p><strong>Первый ход.</strong> Проверь, что панда цвета планки до неё достаёт. Какие блоки стали доступны после сдвига? Кого теперь выгодно выпустить?</p>
+        </article>
+        <article class="panel">
+          <span class="pill">Змея</span>
+          <h3>Что прячется за головой?</h3>
+          <p>Исключи случайные маршруты. Поставь голову <a href="#rule-snake">змеи</a> на пути к нужному цвету или тайнику. Проложи тело до гнезда так, чтобы панда могла попасть по видимому участку.</p>
+          <p><strong>Первый ход.</strong> После попадания голова отступает. Проверь, к каким полезным блокам открылся путь и нельзя ли было попасть в них с другой стороны сразу.</p>
+        </article>
+      </div>
+      <p><strong>Как проверить.</strong> В каждой очереди повтори первый ход на одном рисунке с преградой и без неё. Сравни доступные цели до запуска и после него. Если преграда не меняет доступ к цели и выбор панды, передвинь её или убери.</p>
+      <aside class="note panel" id="drafts">
+        <h3>№121–140 · первый ход в игре</h3>
+        <p>Выбери уровень, чтобы узнать, какой цвет откроется после первого круга. В примерах показана первая очередь. В игре проверили все четыре.</p>
+        <div class="examples" id="draft-gates" role="group" aria-label="Уровни с воротами"><strong>Ворота</strong></div>
+        <div class="examples" id="draft-snakes" role="group" aria-label="Уровни со змеёй"><strong>Змея</strong></div>
+      </aside>
+    </section>
+
+    <section id="combinations" aria-labelledby="combination-title">
+      <h2 id="combination-title">Какие усложнения можно сочетать?</h2>
+      <p><strong>Сочетай только то, что игрок уже изучил.</strong> На №30 покажи, как разбить прочный блок. Пары и скрытые панды уже знакомы, а до змеи и стен ещё рано.</p>
+      <p>После урока добавь к знакомой задаче одно условие, которое меняет выбор следующей панды. Сначала оставь очевидный первый ход, затем усложни доступ к цели или скрой часть очереди. Между такими уровнями сохраняй передышки.</p>
+      <div class="picker panel">
+        <div class="pick-controls">
+          <div class="number-control">
+            <label for="pick-number">Уровень</label>
+            <button type="button" id="pick-prev" aria-label="Предыдущий уровень">−</button>
+            <input id="pick-number" type="number" inputmode="numeric" min="1" max="200" value="30">
+            <button type="button" id="pick-next" aria-label="Следующий уровень">+</button>
+          </div>
+          <div class="range-control"><span>1</span><input id="pick-range" type="range" min="1" max="200" value="30" aria-label="Номер уровня для подбора"><span>200</span></div>
+          <select id="pick-lesson" aria-label="Перейти к уроку"></select>
+        </div>
+        <div class="shortcuts" role="group" aria-label="Примеры на разных этапах">
+          <button type="button" data-pick="30"><small>№30 · Урок</small>Прочный блок</button>
+          <button type="button" data-pick="31"><small>№31 · Идея</small>Плитка и скрытая панда</button>
+          <button type="button" data-pick="103"><small>№103 · Идея</small>Змея и скрытый блок</button>
+          <button type="button" data-pick="121"><small>№121 · В игре</small>Ворота</button>
+          <button type="button" data-pick="185"><small>№185 · В игре</small>Яйца и одна роща</button>
+          <button type="button" data-pick="194"><small>№194 · В игре</small>Яйца и три рощи</button>
+        </div>
+        <div id="pick-role" role="status" tabindex="-1"></div>
+        <div class="duet">
+          <article class="proposal">
+            <div id="pick-draft" hidden></div>
+            <span class="pill" id="advice-label">Совет для сборки</span>
+            <div id="pick-advice"></div>
+            <select id="pick-pair" aria-label="Пример сочетания изученных механик" hidden></select>
+            <div id="pick-example" aria-live="polite"></div>
+            <button type="button" id="pick-later" hidden></button>
+          </article>
+          <article class="actual">
+            <span class="pill live">Сейчас в игре</span>
+            <div class="pick-actual-head">
+              <h3 id="pick-map"></h3>
+              <select id="pick-variant" aria-label="Расстановка в кампании"></select>
+            </div>
+            <div id="pick-facts" aria-live="polite"></div>
+          </article>
+        </div>
+        <details class="learned">
+          <summary id="learned-count"></summary>
+          <div id="learned-list"></div>
+        </details>
+      </div>
+      <details class="note panel pair-notes">
+        <summary>Чем отличаются «поле + поле» и «поле + очередь»?</summary>
+      <div class="compare">
+        <article class="panel">
+          <span class="pill live">В кампании</span>
+          <h3>Две змеи или два разных правила?</h3>
+          <p>На <a href="levels.html#108">№108</a> две независимые змеи. Это один вид препятствия. На <a href="levels.html#104">№104</a> змея меняет поле, а скрытые панды усложняют очередь. На <a href="levels.html#180">№180</a> генератор возвращает блоки, а роща выдаёт панд.</p>
+          <p>Яйца знакомы с <a href="levels.html#140">№140</a>, бамбук с <a href="levels.html#171">№171</a>. На <a href="levels.html#185">№185</a> лоток стоит на поле, а роща скрывает запас одной колонки из четырёх. На <a href="levels.html#194">№194</a> такой же лоток, но бамбук закрывает запас всех трёх колонок.</p>
+          <p>На пяти уровнях сочетаются два препятствия на поле. На <a href="levels.html#125">№125</a> это ворота и скрытые блоки, на <a href="levels.html#129">№129</a> — ключ и скрытые блоки, на <a href="levels.html#133">№133</a> — ворота и прочные блоки. Ещё два примера связаны со змеёй.</p>
+        </article>
+        <article class="panel">
+          <span class="pill live">В кампании</span>
+          <h3>Что открывает отступившая голова?</h3>
+          <p>На <a href="levels.html#122">№122</a> <a href="#rule-snake">змея</a> закрывает <a href="#rule-hidden_blocks">скрытые блоки</a>. В первой очереди бирюзовая панда укорачивает змею и открывает три тайника у храма.</p>
+          <p>На <a href="levels.html#138">№138</a> путь к сундуку перекрывают змея и <a href="#rule-walls">стена</a>. Салатовая панда отводит голову змеи от правого края. Открываются четыре голубых блока под замком.</p>
+          <p><a href="#drafts">Разобрать первый ход на уровнях с воротами и змеями →</a></p>
+        </article>
+      </div>
+      </details>
+      <aside class="note panel">
+        <h3>Где план отличается от игры</h3>
+        <p>Знакомая механика может уже стоять рядом с новой. Например, на <a href="levels.html#30">№30</a> у прочных плиток есть свой урок, а в очереди остаются скрытые панды с <a href="levels.html#8">№8</a>.</p>
+        <p>В базовом расписании на <a href="levels.html#58">№58</a>, <a href="levels.html#75">№75</a>, <a href="levels.html#77">№77</a>, <a href="levels.html#92">№92</a>, <a href="levels.html#125">№125</a> и <a href="levels.html#139">№139</a> стоят одиночные панды. В игре на этих картах есть связки. На <a href="levels.html#29">№29</a> пары проверили только на копии. В кампании там по-прежнему одиночные панды.</p>
+      </aside>
+    </section>
+
+    <section id="process">
+      <h2>От задания до игровой сцены</h2>
+      <p>Уровни готовят заранее на копиях. В игре уже есть <a href="levels.html">200 карт</a> и 791 расстановка. Для №201–3000 составлено расписание. Новые карты добавляют после согласования и проверки.</p>
+      <ol class="steps">
+        <li class="panel"><h3>Выбрать задачу</h3><p>Сверить номер, урок, сложность и место для передышки. В задании указаны число колонок и вариантов, размер связок, диапазон блоков и цветов, глубина первого полезного запуска.</p></li>
+        <li class="panel"><h3>Собрать мозаику</h3><p>Сохранить естественный силуэт. Открывать цвета через детали рисунка. Одноцветное кольцо уместно, если оно часть предмета. Проверить оттенки, крупные области и размер клеток на телефоне.</p></li>
+        <li class="panel"><h3>Проложить путь</h3><p>Заново подобрать препятствия под детали рисунка. Сравнить <a href="#first-move">первый ход</a> с преградой и без неё. Для стен, змей и генераторов выделить свои клетки. Сверить просветы, повороты и края с линиями выстрела.</p></li>
+        <li class="panel"><h3>Посчитать заряды</h3><p>Сложить нужные попадания отдельно по цветам. У плитки учесть общий счётчик, у ворот длину, у генератора запас. Для яйца взять его прочность. Избегать двойного учёта клеток под устройствами.</p></li>
+        <li class="panel"><h3>Выстроить очередь</h3><p>Разложить панд по 3–5 колонкам. В пяти частях партии проверить доступ к полезным цветам и остатки зарядов. Когда занято четыре места из пяти в запасе, есть ли смысл вернуть панду на ленту?</p></li>
+        <li class="panel"><h3>Сыграть все варианты</h3><p>На №1–3 одна учебная расстановка, при повторе колонки сдвигаются по кругу. На №4–200 чередуются четыре варианта. В каждом проверяют подсказку урока, решение без помощи и <a href="#checks">результаты ботов</a>.</p></li>
+      </ol>
+      <details class="note panel">
+        <summary>Какие ограничения заданы для второй сотни?</summary>
+        <p>В плане для №101–200 предусмотрено 35 карт с тремя колонками, 55 с четырьмя и 10 с пятью. Для трёх и четырёх колонок нужно минимум по семь рядов. Для пяти — по восемь рядов и от 800 блоков. Это ориентиры при переработке, действующие карты могут отличаться.</p>
+        <p>Когда подбирают только очереди, утверждённую мозаику сохраняют. Важны уроки, передышки и переход со старого профиля. Испытания и тестовые карты учитывают отдельно.</p>
+      </details>
+    </section>
+
+    <section id="rules">
+      <h2>Правила для каждого усложнения</h2>
+      <p>У каждой механики указан уровень знакомства. Открой строку, чтобы увидеть расстановку, примеры и проверку. По номеру уровня можно найти все его механики, даже если они встречаются только в одном варианте.</p>
+      <div class="tools">
+        <div class="categories" role="group" aria-label="Где действует усложнение">
+          <button type="button" aria-pressed="true" data-group="">Все</button>
+          <button type="button" aria-pressed="false" data-group="Поле">Поле</button>
+          <button type="button" aria-pressed="false" data-group="Очередь">Очередь</button>
+          <button type="button" aria-pressed="false" data-group="Время">Время</button>
+        </div>
+        <input id="find" type="search" aria-label="Название усложнения или номер уровня" placeholder="Например, змея или №108">
+        <button type="button" id="reset">Сбросить</button>
+      </div>
+      <div class="examples"><span>Разобрать уровень</span>
+        <button type="button" data-level="58">№58</button>
+        <button type="button" data-level="120">№120</button>
+        <button type="button" data-level="180">№180</button>
+        <button type="button" data-level="194">№194</button>
+        <span id="amount" role="status"></span>
+      </div>
+      <div id="selection" hidden></div>
+      <div id="library"></div>
+      <p id="empty" hidden>По этим условиям ничего нет. Попробуй другую категорию или сбрось фильтры.</p>
+    </section>
+
+    <section id="checks">
+      <h2>Когда уровень готов к переносу</h2>
+      <p>В каждой расстановке сверяют доступные цели у игрока и бота. Проход должен открываться вовремя, а решение оставаться понятным без знания спрятанных цветов. После изменения рисунка, преград или очередей проверку повторяют. Результаты прошлой редакции относятся только к ней.</p>
+      <div class="panel checks">
+        <div><h3>Проходимость</h3><p>Планировщик проходит все варианты в игровой сцене без бустеров. Переполнение запаса или нехватку времени разбирают отдельно. При достижении лимита симуляции результат остаётся неизвестным.</p></div>
+        <div><h3>Две оценки</h3><p>Индекс I показывает, насколько трудно пройти карту двум простым ботам. У новичка двойной вес. Оценка D измеряет сложность выбора панды для планировщика. На доске виден их средний балл. Для подбора очередей каждую оценку и разброс вариантов сверяют отдельно.</p></div>
+        <div><h3>Игра без плана</h3><p>На сложных, очень сложных и всех уровнях с таймером проверяют быстрые и спокойные нажатия, игру через запас, адаптивную, смешанную и случайную стратегии. Устойчивые победы без планирования требуют доработки даже при попадании в цель D.</p></div>
+        <div><h3>Проверка на телефоне</h3><p>Пройти первое действие каждого урока, проверить читаемость чисел, цветов и проходов, запас времени и плавность игры. Даже если боты справились, удобство игры проверяют вручную.</p></div>
+        <aside id="case" class="case"></aside>
+      </div>
+    </section>
+    <details class="sources">
+      <summary>Где записаны правила в Clone Game</summary>
+      <p>Договорённости о расстановках собраны в <code>AGENTS.md</code> и <code>docs/devices/README.md</code>. Состояние кампании и этапы проверки описаны в <code>docs/start.md</code>, <code>docs/campaign-3000.md</code>, <code>docs/level-design.md</code> и <code>docs/gameplay.md</code>.</p>
+      <p>Базовый план хранится в <code>docs/schedule-3000.csv</code> и <code>docs/generation-3000.csv</code>. Для №101–200 есть уточнения в <code>docs/generation-101-200-next.csv</code>. Уроки и таймеры берутся из <code>scripts/campaign.gd</code>, ограничения поля из <code>scripts/level.gd</code> и <code>scripts/campaign_maps.gd</code>.</p>
+      <p>Подбор учитывает уроки, число колонок, передышки и таймеры. На уроках, передышках и картах с таймером предлагаем сохранить текущую задачу. Сочетания служат примерами для будущих проб. Перед переносом нужно проверить расписание, доступ к целям, заряды и каждую очередь.</p>
+      <p>Примеры получены из локальной копии <code>campaign.js</code> и замеров <code>difficulty-data.js</code>. На схеме №120 показан первый доступный блок по каждой линии, как в <code>Level.scan_front</code>. Движение панд и последующие попадания на этой схеме не моделируются.</p>
+    </details>
+    <footer><a href="#start">↑ К началу</a><a href="bot.html">Как работает бот →</a><a href="difficulty.html">К оценкам уровней →</a></footer>
+  </main>
+  <script src="campaign.js?v=levels140"></script>
+  <script src="difficulty-data.js?v=levels140"></script>
+  <script src="demonstrations.js?v=shop1"></script>
+  <script src="level-design.js?v=levels140"></script>
+</body>
+</html>
